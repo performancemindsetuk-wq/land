@@ -42,3 +42,5 @@
 @media(max-width:760px){.booking-section{padding:65px 5%}.booking-card{grid-template-columns:1fr}.calendar-panel{border-right:0;border-bottom:1px solid #e9ede7;padding:22px 16px}.slot-panel{padding:24px 20px;min-height:0}.calendar-day,.calendar-blank{min-height:42px}.booking-form{padding:24px 20px;grid-template-columns:1fr}.booking-form label,.booking-form h3,.booking-form>.chosen-slot,.booking-form label:nth-of-type(3),.booking-form button,.booking-message{grid-column:1}.slot-create{grid-template-columns:1fr}.slot-create button{grid-column:1}.time-slot{min-height:54px;font-size:14px}}
 
 [hidden]{display:none!important}
+
+.owner-create{border:1px solid #9cad9d;background:transparent;padding:12px;color:#203d32;font-size:12px;font-weight:700;cursor:pointer}
