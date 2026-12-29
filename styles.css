@@ -44,3 +44,18 @@
 [hidden]{display:none!important}
 
 .owner-create{border:1px solid #9cad9d;background:transparent;padding:12px;color:#203d32;font-size:12px;font-weight:700;cursor:pointer}
+
+
+/* Cleaner homepage hierarchy: the free-call calendar is the first section after the hero. */
+.hero{min-height:500px;padding-top:54px;padding-bottom:54px}
+.heroImage{height:390px}
+.booking-section{padding:58px 7% 72px;background:#f0f2ec;scroll-margin-top:78px}
+.booking-intro{margin-bottom:24px}
+.booking-intro .button{margin-top:8px}
+#booking-calendar{scroll-margin-top:90px}
+@media(max-width:760px){
+ .hero{min-height:0;padding:42px 7% 32px;gap:22px}
+ .heroImage{height:230px}
+ .booking-section{padding:48px 5% 58px;scroll-margin-top:68px}
+ .booking-intro{margin-bottom:20px}
+}
