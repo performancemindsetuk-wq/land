@@ -81,3 +81,27 @@ document.querySelectorAll(".sport-tab").forEach(button=>button.addEventListener(
   }
  });
 })();
+
+/* Expose the swipe rail as an accessible, keyboard-operable carousel region */
+(()=>{
+ const rail=document.querySelector(".performance-story .performance-timeline");
+ if(!rail)return;
+ rail.setAttribute("role","region");
+ rail.setAttribute("aria-roledescription","carousel");
+ rail.setAttribute("aria-label","Four performance moments. Swipe or scroll horizontally to read each complete tile.");
+ rail.setAttribute("tabindex","0");
+ const cards=[...rail.querySelectorAll(".timeline-moment")];
+ cards.forEach((card,index)=>{
+  card.setAttribute("role","group");
+  card.setAttribute("aria-roledescription","slide");
+  card.setAttribute("aria-label","Moment "+(index+1)+" of "+cards.length+": "+(card.querySelector("h3")?.textContent?.trim()||"Performance moment"));
+  card.removeAttribute("aria-hidden");
+ });
+ rail.addEventListener("keydown",event=>{
+  if(event.target!==rail)return;
+  if(event.key==="ArrowRight"||event.key==="ArrowLeft"){
+   event.preventDefault();
+   rail.scrollBy({left:(event.key==="ArrowRight"?1:-1)*Math.round(rail.clientWidth*.82),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  }
+ });
+})();
