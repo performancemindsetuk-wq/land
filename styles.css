@@ -528,3 +528,13 @@ footer{padding:34px 22px}footer a{overflow-wrap:anywhere}
 
 /* Ensure the mint image wash remains visible behind the hero copy on mobile */
 @media(max-width:760px){.hero-carousel:after{display:block!important;content:""!important;position:absolute!important;inset:0!important;z-index:2!important;pointer-events:none!important;background:linear-gradient(90deg,rgba(185,208,184,.94) 0%,rgba(185,208,184,.84) 58%,rgba(185,208,184,.70) 100%),linear-gradient(0deg,rgba(185,208,184,.24),rgba(185,208,184,.10))!important}.heroText{position:relative;z-index:3}}
+
+
+/* Improve navigation readability across desktop and mobile */
+nav{font-size:15px;gap:32px}
+nav a{font-size:15px}
+nav .navbutton{font-size:14px}
+@media(max-width:760px){
+ header nav a{font-size:16px;padding:16px 2px}
+ header nav a.navbutton{font-size:15px;min-height:52px}
+}
