@@ -66,12 +66,31 @@ document.querySelectorAll(".sport-tab").forEach(button=>button.addEventListener(
  const moments=[...document.querySelectorAll(".timeline-moment[id^='performance-moment-']")];
  if(!moments.length)return;
  const reducedMotion=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const story=document.querySelector(".performance-story");
+ const stepper=document.createElement("nav");
+ stepper.className="moment-stepper";
+ stepper.setAttribute("aria-label","Choose a performance moment");
+ const stepNames=["Prepare","Commit","Reset","Repeat"];
+ const stepButtons=moments.map((moment,index)=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="moment-step";
+  button.innerHTML='<span class="moment-step-number">0'+(index+1)+'</span><span class="moment-step-name">'+stepNames[index]+'</span>';
+  button.addEventListener("click",()=>activate(moment));
+  stepper.append(button);
+  return button;
+ });
+ if(story){story.insertBefore(stepper,story.querySelector(".performance-timeline"));}
+
  function activate(moment,shouldScroll=true){
   moments.forEach(item=>{
    const active=item===moment;
    item.classList.toggle("is-reading",active);
    item.classList.toggle("is-current",active);
    item.setAttribute("aria-pressed",String(active));
+   const step=stepButtons[moments.indexOf(item)];
+   if(step){step.setAttribute("aria-current",active?"step":"false");step.classList.toggle("is-active",active);}
+
   });
   if(shouldScroll)moment.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});
  }
