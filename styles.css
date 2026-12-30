@@ -111,3 +111,44 @@
 .hero-dot.is-active{width:22px;border-radius:8px;background:#fff}
 @media(max-width:760px){.hero-carousel{aspect-ratio:4/3;max-height:none;width:100%}.hero-carousel .heroImage{height:100%;min-height:0}.hero-carousel .visual-caption{left:18px;right:18px;bottom:22px}.hero-carousel .visual-caption b{font-size:18px}.hero-carousel-arrow{width:36px;height:36px}.hero-carousel-arrow.prev{left:10px}.hero-carousel-arrow.next{right:10px}.hero-carousel-dots{right:18px;bottom:26px;gap:7px}}
 @media(prefers-reduced-motion:reduce){.hero-slide{transition:none}.hero-dot{transition:none}}
+
+/* Sport specific visuals and scroll led page chapters */
+.sport-focus{position:relative;overflow:hidden;background:#e9eee6}
+.sport-focus:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(var(--green),var(--mint),#9bb99d)}
+.sport-tabs{display:flex;gap:10px;margin:38px 0 18px;flex-wrap:wrap}
+.sport-tab{border:1px solid #cbd6ca;background:transparent;color:#304b3d;padding:13px 24px;font:700 12px "DM Sans",sans-serif;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.sport-tab:hover{transform:translateY(-2px)}
+.sport-tab.active{background:#203d32;color:#f4f1e9;border-color:#203d32}
+.sport-panel{display:grid;grid-template-columns:.85fr 1.15fr;gap:34px;align-items:center;background:#f8f8f3;padding:32px;border:1px solid #dce4da;box-shadow:0 20px 50px #203d320b}
+.sport-visual{position:relative;min-height:250px;display:grid;place-items:center;overflow:hidden;background:#203d32}
+.sport-art{width:100%;height:auto;overflow:visible}
+.pitch-art rect,.pitch-art path,.pitch-art circle:not(.sport-ball){fill:none;stroke:#a9c6a9;stroke-width:2;opacity:.72}
+.sport-ball{fill:#f4f1e9;stroke:#b9d0b8;stroke-width:3;animation:footballRun 3.4s ease-in-out infinite alternate}
+.green-art{display:none;background:#b9d0b8}
+.green-art>path:first-child{fill:#50765b}
+.green-art>path:nth-child(2){fill:none;stroke:#f4f1e9;stroke-width:3}
+.green-art .flag{fill:none;stroke:#f4f1e9;stroke-width:3}
+.shot-path{fill:none;stroke:#f4f1e9;stroke-width:2;stroke-dasharray:7 8;animation:pathFlow 3s linear infinite}
+.golf-ball{fill:#fff;stroke:#dfe9dc;stroke-width:2;animation:golfRoll 3s ease-in-out infinite alternate}
+.cup{fill:#203d32;stroke:#f4f1e9;stroke-width:3}
+.sport-visual.golf-mode{background:#b9d0b8}
+.sport-visual.golf-mode .pitch-art{display:none}
+.sport-visual.golf-mode .green-art{display:block}
+.visual-label{position:absolute;left:18px;bottom:15px;color:#f4f1e9;font-size:9px;letter-spacing:.2em;font-weight:700}
+.sport-panel-heading>span{font-size:10px;letter-spacing:.18em;color:#718577;font-weight:700}
+.sport-panel-heading h3{font:600 clamp(26px,3vw,38px)/1.14 Manrope,sans-serif;letter-spacing:-.04em;margin:17px 0}
+.sport-panel-heading p,.sport-points p{font-size:12px;line-height:1.8;color:#66746a}
+.sport-points{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;border-top:1px solid #dce4da;padding-top:24px}
+.sport-points article b{font-size:10px;color:#829983;letter-spacing:.13em}
+.sport-points h4{font:700 14px Manrope,sans-serif;margin:12px 0 6px}
+.sport-note{font-size:11px;line-height:1.8;color:#6d796f;max-width:850px;margin:22px auto 0}
+main>section:not(.hero){--reveal-delay:0ms}
+.js-reveal{opacity:0;transform:translateY(34px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay)}
+.js-reveal.is-visible{opacity:1;transform:translateY(0)}
+.js-reveal .cards article,.js-reveal .pillars article,.js-reveal .sport-points article{transition:transform .35s ease,box-shadow .35s ease}
+.js-reveal.is-visible .cards article:hover,.js-reveal.is-visible .pillars article:hover,.js-reveal.is-visible .sport-points article:hover{transform:translateY(-5px);box-shadow:0 14px 30px #203d3210}
+@keyframes footballRun{from{transform:translate(-45px,0)}to{transform:translate(55px,-10px)}}
+@keyframes golfRoll{from{transform:translate(0,0)}to{transform:translate(340px,-95px)}}
+@keyframes pathFlow{to{stroke-dashoffset:-60}}
+@media(max-width:760px){.sport-panel{grid-template-columns:1fr;padding:18px;gap:20px}.sport-visual{min-height:170px}.sport-points{grid-template-columns:1fr 1fr;gap:18px}.sport-tabs{gap:7px}.sport-tab{padding:12px 16px}.sport-panel-heading h3{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.js-reveal{opacity:1;transform:none;transition:none}.sport-ball,.golf-ball,.shot-path{animation:none}}
