@@ -95,32 +95,7 @@ document.querySelectorAll(".sport-tab").forEach(button=>button.addEventListener(
   if(shouldScroll)moment.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});
  }
  activate(moments[0],false);
- moments.forEach((moment,index)=>{
-  const copy=moment.querySelector(".timeline-copy");
-  if(copy){
-   const nav=document.createElement("nav");
-   nav.className="moment-navigation";
-   nav.setAttribute("aria-label","Navigate performance moments");
-   if(index>0){
-    const previous=document.createElement("button");
-    previous.type="button";
-    previous.className="moment-nav-button previous";
-    previous.setAttribute("aria-label","Previous moment");
-    previous.innerHTML='<span aria-hidden="true">↑</span><span>PREVIOUS</span>';
-    previous.addEventListener("click",()=>activate(moments[index-1]));
-    nav.append(previous);
-   }
-   if(index<moments.length-1){
-    const next=document.createElement("button");
-    next.type="button";
-    next.className="moment-nav-button next";
-    next.setAttribute("aria-label","Next moment");
-    next.innerHTML='<span aria-hidden="true">↓</span><span>NEXT</span>';
-    next.addEventListener("click",()=>activate(moments[index+1]));
-    nav.append(next);
-   }
-   copy.append(nav);
-  }
+ moments.forEach((moment)=>{
   moment.addEventListener("click",event=>{
    if(event.target.closest("a,button"))return;
    activate(moment);
