@@ -119,7 +119,7 @@ document.querySelectorAll(".sport-tab").forEach(button=>button.addEventListener(
     next.addEventListener("click",()=>activate(moments[index+1]));
     nav.append(next);
    }
-   moment.append(nav);
+   copy.append(nav);
   }
   moment.addEventListener("click",event=>{
    if(event.target.closest("a,button"))return;
