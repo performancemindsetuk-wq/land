@@ -7,7 +7,7 @@ const button=document.querySelector(".menu");const nav=document.querySelector("n
  let current=0,timer=null,lastX=null,lastAt=0,moveBudget=0,raf=0,pointerX=0,pointerY=0;
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const desktop=window.matchMedia("(min-width: 761px)");
- const booking=document.querySelector("#booking-calendar")||document.querySelector("#booking");
+ const booking=document.querySelector("#booking")||document.querySelector("#booking");
  function show(index){current=(index+slides.length)%slides.length;slides.forEach((slide,i)=>{const active=i===current;slide.classList.toggle("is-active",active);slide.setAttribute("aria-hidden",String(!active));});dots.forEach((dot,i)=>{const active=i===current;dot.classList.toggle("is-active",active);dot.setAttribute("aria-pressed",String(active));});}
  function stop(){if(timer){clearInterval(timer);timer=null;}}
  function start(){stop();if(!reduced&&!root.matches(":hover"))timer=setInterval(()=>show(current+1),5000);}
@@ -16,7 +16,7 @@ const button=document.querySelector(".menu");const nav=document.querySelector("n
  cursor.innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 3.5v3M16 3.5v3M3.5 9h17M8 13h3m2 0h3m-8 3h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>BOOK A CALL</span>';
  root.appendChild(cursor);
  let bookLink=root.querySelector(".hero-book-link");
- if(!bookLink){bookLink=document.createElement("a");bookLink.className="hero-book-link";bookLink.href="#booking-calendar";bookLink.setAttribute("aria-label","Book a free 30 minute introductory call");bookLink.style.cssText="position:absolute;inset:0;z-index:7;";root.appendChild(bookLink);}
+ if(!bookLink){bookLink=document.createElement("a");bookLink.className="hero-book-link";bookLink.href="#booking";bookLink.setAttribute("aria-label","Book a free 30 minute introductory call");bookLink.style.cssText="position:absolute;inset:0;z-index:7;";root.appendChild(bookLink);}
  bookLink.addEventListener("click",event=>{if(booking){event.preventDefault();booking.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});}});
  root.addEventListener("mouseenter",()=>{stop();root.classList.add("is-book-hover");});
  root.addEventListener("mouseleave",()=>{root.classList.remove("is-book-hover");lastX=null;moveBudget=0;start();});
