@@ -1020,3 +1020,39 @@ nav .navbutton{font-size:14px}
 /* Desktop hero headline: deliberate two-line lockup */
 .desktop-title-break{display:none;}
 @media (min-width:761px){.desktop-title-break{display:block;}}
+
+
+/* Mobile experience: centre the page-level composition while keeping content within cards and forms left aligned */
+@media(max-width:760px){
+  .hero{align-items:center;text-align:center}
+  .heroText{width:100%;max-width:620px;margin:0 auto;padding-left:22px;padding-right:22px;text-align:center}
+  .heroText>small{justify-content:center;text-align:center}
+  .heroText>small:before{display:none}
+  .hero h1,.heroText>p{margin-left:auto;margin-right:auto;text-align:center}
+  .hero-actions{justify-content:center}
+  .hero-actions .button{margin-left:auto;margin-right:auto;text-align:center;justify-content:center}
+  .hero-visual.hero-carousel{width:100%;margin-left:auto;margin-right:auto}
+  .section,.quote,.contact,.booking-section{ text-align:center }
+  .section>h2,.section>.kicker,.section>p,
+  .section .section-heading,.section .section-intro,
+  .services-heading,.services-heading>.kicker,
+  .services-heading .two h2,.services-heading .two>p,
+  .booking-intro,.booking-intro>*,
+  .faq-heading,.faq-heading>*,
+  .evidence-heading,.evidence-heading>*,
+  .contact>*,.quote>*{text-align:center}
+  .about-copy{text-align:center}
+  .about-copy .under{display:inline-block}
+  .career-story{text-align:center}
+  .career-story h3{margin-left:auto;margin-right:auto}
+  .career-points{text-align:left}
+  .service-card,.booking-card,.calendar-panel,.slot-panel,.booking-form,
+  .faq-list,.timeline-copy,.research-proof,.matt-origin,
+  .interactive-insight,.audience-grid,.cards article,.pillars article,
+  .career-photos{ text-align:left }
+  .service-grid,.cards,.pillars,.career-photos{margin-left:auto;margin-right:auto}
+  .moment-navigation{justify-content:center}
+  .story-finish{text-align:center}
+  footer{text-align:center;justify-items:center}
+  footer img,footer span:last-child{grid-column:1/-1}
+}
