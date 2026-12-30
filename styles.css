@@ -1074,6 +1074,27 @@ nav .navbutton{font-size:14px}
 @media(max-width:760px){.moment-navigation{justify-content:flex-start;gap:8px;margin-top:16px}.moment-nav-button{min-height:44px;padding:8px 13px}}
 @media(prefers-reduced-motion:reduce){.moment-nav-button{transition:none}}
 
+/* Keep performance navigation in the content flow so arrows never overlay research */
+.performance-timeline,.timeline-moment,.timeline-copy{min-width:0}
+.timeline-moment{align-items:start}
+.timeline-copy{width:100%;min-width:0}
+.moment-navigation{position:relative;z-index:0;clear:both;flex-wrap:wrap}
+.moment-nav-button{position:static;max-width:100%;white-space:normal}
+@media(max-width:760px){
+ .timeline-moment.is-current{display:flex;flex-direction:column;align-items:stretch}
+ .timeline-moment.is-current .timeline-copy{display:flex;flex-direction:column;align-items:stretch}
+ .timeline-moment.is-current .moment-navigation{
+  position:static;display:flex;flex-direction:row;justify-content:space-between;
+  align-items:stretch;gap:10px;width:100%;margin:14px 0 0;padding:12px 0 0;
+  border-top:1px solid #dce6da;background:transparent;
+ }
+ .timeline-moment.is-current .moment-nav-button{
+  position:static;display:inline-flex;flex:1 1 0;min-width:0;min-height:46px;
+  align-items:center;justify-content:center;white-space:normal;
+ }
+}
+
+
 
 /* Value first package cards: selectable side tiles and conversation-led pricing */
 .service-carousel-mode .service-card:not(.is-focused){cursor:pointer}
