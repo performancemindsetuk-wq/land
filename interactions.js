@@ -66,16 +66,16 @@ document.querySelectorAll(".sport-tab").forEach(button=>button.addEventListener(
  const moments=[...document.querySelectorAll(".timeline-moment[id^='performance-moment-']")];
  if(!moments.length)return;
  const reducedMotion=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- function activate(moment){
+ function activate(moment,shouldScroll=true){
   moments.forEach(item=>{
    const active=item===moment;
    item.classList.toggle("is-reading",active);
    item.classList.toggle("is-current",active);
    item.setAttribute("aria-pressed",String(active));
   });
-  moment.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});
+  if(shouldScroll)moment.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});
  }
- activate(moments[0]);
+ activate(moments[0],false);
  moments.forEach((moment,index)=>{
   const copy=moment.querySelector(".timeline-copy");
   if(copy){
