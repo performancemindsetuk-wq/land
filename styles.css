@@ -179,3 +179,6 @@ main>section:not(.hero){--reveal-delay:0ms}
 .booking-intro p{max-width:650px;margin:0 auto;font-size:14px;line-height:1.85;color:#4f6054}
 .hero-actions .pale{font-weight:800}
 @media(max-width:760px){.free-call-badge{font-size:11px;padding:10px 15px}.booking-intro h2{font-size:clamp(32px,9vw,44px)!important}.booking-intro p{font-size:13px}}
+
+/* Owner management is now accessed through the private /admin page. */
+details.owner-panel{display:none!important}
