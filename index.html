@@ -3,6 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<script>
+(function(){
+  if("scrollRestoration" in history) history.scrollRestoration="manual";
+  function resetHomePosition(){
+    if(!location.hash){
+      window.scrollTo(0,0);
+      document.documentElement.scrollTop=0;
+      document.body.scrollTop=0;
+    }
+  }
+  window.addEventListener("pageshow",function(){resetHomePosition();});
+  document.addEventListener("DOMContentLoaded",function(){resetHomePosition();});
+})();
+</script>
 <meta name="theme-color" content="#203d32">
 <meta name="description" content="Performance Mindset provides practical mindset coaching for people of all ages across the UK. Build confidence, focus, composure and mental resilience with founder Matthew Petts, based in Waterlooville, Hampshire, UK.">
 <meta name="robots" content="index,follow,max-image-preview:large">
