@@ -1122,3 +1122,48 @@ nav .navbutton{font-size:14px}
   .heroText{padding:clamp(32px,4vw,72px)!important}
   .hero h1{font-size:clamp(42px,4.25vw,66px)!important}
 }
+
+
+/* Mobile usability refresh for Why mindset works */
+.moment-stepper{display:none}
+@media(max-width:760px){
+ .evidence-section{padding:38px 14px 46px!important}
+ .evidence-heading{padding:0 3px!important;margin-bottom:19px!important}
+ .evidence-heading .kicker{font-size:9px;letter-spacing:.13em;line-height:1.5}
+ .evidence-heading h2{font-size:clamp(36px,9.5vw,44px)!important;letter-spacing:-.055em!important}
+ .evidence-intro{font-size:14px!important;line-height:1.65!important;max-width:35ch}
+ .performance-story{border-radius:9px}
+ .story-opening{display:flex;justify-content:flex-start;gap:9px;padding:13px 14px;font-size:8px;letter-spacing:.09em;text-align:left}
+ .story-live-dot{flex:0 0 7px}
+ .story-opening>span:nth-child(2){flex:1}
+ .story-duration{display:none}
+ .moment-stepper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:12px 12px 10px;background:#f8f7f1;border-bottom:1px solid #dce6da}
+ .moment-step{display:flex;min-width:0;min-height:48px;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 2px;border:1px solid #dce6da;border-radius:5px;background:#fff;color:#617567;cursor:pointer}
+ .moment-step-number{font:800 11px/1 Manrope,sans-serif}
+ .moment-step-name{font:700 9px/1.2 "DM Sans",sans-serif}
+ .moment-step.is-active{background:#203d32;border-color:#203d32;color:#f4f1e9}
+ .moment-step:focus-visible{outline:3px solid #78977d;outline-offset:2px}
+ .performance-timeline{padding:14px!important}
+ .timeline-moment.is-current{gap:11px}
+ .timeline-visual{height:48px;min-height:48px}
+ .timeline-copy h3{font-size:clamp(23px,6.3vw,28px)!important;line-height:1.12!important}
+ .timeline-copy>p{font-size:13px!important;line-height:1.65!important}
+ .moment-takeaway{display:block;margin:12px 0!important}
+ .moment-takeaway b{display:block;margin-bottom:5px;font-size:9px}
+ .moment-takeaway span{display:inline-block;font-size:11px;padding:7px 10px}
+ .research-proof{padding:13px!important;gap:7px!important;margin-top:12px!important}
+ .research-proof strong{font-size:17px!important}
+ .research-proof span{font-size:12px!important;line-height:1.6!important}
+ .research-proof a{display:inline-flex;align-items:center;min-height:40px;font-size:11px!important}
+ .moment-navigation{gap:10px;margin-top:14px!important;padding-top:12px!important}
+ .moment-nav-button{min-height:48px!important;font-size:10px!important}
+ .story-finish{padding:27px 18px!important}
+ .story-finish>span{font-size:9px;line-height:1.5}
+ .story-finish strong{font-size:clamp(26px,7vw,33px)!important}
+ .story-finish p{font-size:13px!important;line-height:1.65!important}
+ .story-finish .button{min-height:50px;padding:13px 16px}
+ .matt-origin{padding:19px!important}
+ .matt-origin p{font-size:13px;line-height:1.7}
+ .matt-origin a{display:inline-flex;align-items:center;min-height:42px}
+ .evidence-caveat{font-size:11px;line-height:1.65;margin-top:16px}
+}
