@@ -53,25 +53,51 @@ document.querySelectorAll(".sport-tab").forEach(button=>button.addEventListener(
 })();
 
 
-/* Make each performance timeline moment a focusable anchor experience */
+/* Make each performance timeline moment a focusable anchor experience with clear previous/next navigation */
 (()=>{
- const moments=[...document.querySelectorAll(".timeline-moment[ id^='performance-moment-']")];
+ const moments=[...document.querySelectorAll(".timeline-moment[id^='performance-moment-']")];
  if(!moments.length)return;
+ const reducedMotion=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  function activate(moment){
   moments.forEach(item=>{
    const active=item===moment;
    item.classList.toggle("is-reading",active);
    item.setAttribute("aria-pressed",String(active));
   });
-  moment.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+  moment.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});
  }
- moments.forEach(moment=>{
+ moments.forEach((moment,index)=>{
+  const copy=moment.querySelector(".timeline-copy");
+  if(copy){
+   const nav=document.createElement("nav");
+   nav.className="moment-navigation";
+   nav.setAttribute("aria-label","Navigate performance moments");
+   if(index>0){
+    const previous=document.createElement("button");
+    previous.type="button";
+    previous.className="moment-nav-button previous";
+    previous.setAttribute("aria-label","Previous moment");
+    previous.innerHTML='<span aria-hidden="true">↑</span><span>PREVIOUS</span>';
+    previous.addEventListener("click",()=>activate(moments[index-1]));
+    nav.append(previous);
+   }
+   if(index<moments.length-1){
+    const next=document.createElement("button");
+    next.type="button";
+    next.className="moment-nav-button next";
+    next.setAttribute("aria-label","Next moment");
+    next.innerHTML='<span aria-hidden="true">↓</span><span>NEXT</span>';
+    next.addEventListener("click",()=>activate(moments[index+1]));
+    nav.append(next);
+   }
+   copy.append(nav);
+  }
   moment.addEventListener("click",event=>{
-   if(event.target.closest("a"))return;
+   if(event.target.closest("a,button"))return;
    activate(moment);
   });
   moment.addEventListener("keydown",event=>{
-   if(event.target.closest("a"))return;
+   if(event.target.closest("a,button"))return;
    if(event.key==="Enter"||event.key===" "){event.preventDefault();activate(moment);}
   });
  });
