@@ -469,7 +469,7 @@ footer{padding:34px 22px}footer a{overflow-wrap:anywhere}
 
 /* Calendar and performance pillars: cleaner, contemporary interface */
 .calendar-days{grid-auto-rows:44px;align-items:stretch}
-.calendar-blank{display:none!important}
+.calendar-blank{display:block!important}
 .calendar-day.is-past{visibility:hidden;pointer-events:none}
 .calendar-day{width:100%;height:100%;min-height:42px;border-radius:9px;transition:background .18s,color .18s,transform .18s}
 .calendar-day:not(:disabled):hover{transform:translateY(-2px);background:#dce9dc;color:#203d32}
