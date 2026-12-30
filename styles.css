@@ -556,3 +556,14 @@ nav .navbutton{font-size:14px}
  .hero-carousel .hero-carousel-dots{z-index:5}
 }
 @media(max-width:760px){.hero-book-cursor{display:none!important}}
+
+
+/* Give the homepage call to action more breathing room on its mint-green hero panel */
+@media(min-width:761px){
+ .heroText{padding-bottom:42px}
+ .heroText .hero-actions{margin-bottom:18px}
+}
+@media(max-width:760px){
+ .heroText{padding-bottom:34px!important}
+ .heroText .hero-actions{margin-bottom:12px}
+}
