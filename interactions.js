@@ -51,3 +51,28 @@ document.querySelectorAll(".sport-tab").forEach(button=>button.addEventListener(
  function select(card){const d=evidence[card.dataset.insight];if(!d)return;cards.forEach(c=>{const active=c===card;c.classList.toggle("is-active",active);c.setAttribute("aria-pressed",String(active));});document.getElementById("pillar-evidence-kicker").textContent=d.kicker;document.getElementById("pillar-evidence-title").textContent=d.title;document.getElementById("pillar-evidence-text").textContent=d.text;document.getElementById("pillar-evidence-practice").textContent=d.practice;document.getElementById("pillar-evidence-stat").textContent=d.stat;document.getElementById("pillar-evidence-finding").textContent=d.finding;document.getElementById("pillar-evidence-source").href=d.url;}
  cards.forEach(card=>{card.addEventListener("click",()=>select(card));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(card);}});});
 })();
+
+
+/* Make each performance timeline moment a focusable anchor experience */
+(()=>{
+ const moments=[...document.querySelectorAll(".timeline-moment[ id^='performance-moment-']")];
+ if(!moments.length)return;
+ function activate(moment){
+  moments.forEach(item=>{
+   const active=item===moment;
+   item.classList.toggle("is-reading",active);
+   item.setAttribute("aria-pressed",String(active));
+  });
+  moment.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+ }
+ moments.forEach(moment=>{
+  moment.addEventListener("click",event=>{
+   if(event.target.closest("a"))return;
+   activate(moment);
+  });
+  moment.addEventListener("keydown",event=>{
+   if(event.target.closest("a"))return;
+   if(event.key==="Enter"||event.key===" "){event.preventDefault();activate(moment);}
+  });
+ });
+})();
