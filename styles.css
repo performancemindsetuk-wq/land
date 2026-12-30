@@ -639,3 +639,64 @@ nav .navbutton{font-size:14px}
     padding-bottom:clamp(100px,16vh,160px)!important;
   }
 }
+
+
+/* Desktop: make the mint panel itself fade continuously into the gallery photograph */
+@media(min-width:761px){
+  .hero{
+    background:#b9d0b8!important;
+    color:#203d32!important;
+    position:relative!important;
+    isolation:isolate!important;
+    overflow:hidden!important;
+  }
+  .hero-visual.hero-carousel{
+    position:absolute!important;
+    top:0!important;
+    right:0!important;
+    bottom:0!important;
+    left:34%!important;
+    width:66%!important;
+    height:100%!important;
+    z-index:0!important;
+  }
+  .hero-carousel:after{
+    display:none!important;
+  }
+  .hero:after{
+    content:""!important;
+    display:block!important;
+    position:absolute!important;
+    z-index:2!important;
+    pointer-events:none!important;
+    top:0!important;
+    right:0!important;
+    bottom:0!important;
+    left:25%!important;
+    background:linear-gradient(90deg,
+      #b9d0b8 0%,
+      rgba(185,208,184,.99) 10%,
+      rgba(185,208,184,.92) 23%,
+      rgba(185,208,184,.76) 38%,
+      rgba(185,208,184,.48) 54%,
+      rgba(185,208,184,.20) 72%,
+      rgba(185,208,184,0) 100%)!important;
+  }
+  .heroText{
+    z-index:3!important;
+    color:#203d32!important;
+  }
+  .heroText small,
+  .hero h1,
+  .heroText>p{
+    color:#203d32!important;
+  }
+  .hero h1 i{
+    color:#fff!important;
+  }
+  .hero-actions .button{
+    background:#203d32!important;
+    border-color:#203d32!important;
+    color:#fff!important;
+  }
+}
