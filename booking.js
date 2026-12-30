@@ -12,6 +12,13 @@ function keepCalendarInView(){
  const calendar=$("booking-calendar");
  if(calendar)calendar.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 }
+const calendarAnchor=$("booking-calendar");
+if(calendarAnchor){
+ calendarAnchor.addEventListener("pointerenter",event=>{
+  if(event.pointerType==="mouse"||event.pointerType==="pen")keepCalendarInView();
+ });
+ calendarAnchor.addEventListener("focusin",keepCalendarInView);
+}
 let month=new Date(new Date().getFullYear(),new Date().getMonth(),1),slots=[],day=todayKey(),chosen=null;
 const currentMonth=()=>new Date(new Date().getFullYear(),new Date().getMonth(),1);
 const period=t=>{const h=Number(timeLabel(t).slice(0,2));return h<10?"Early morning":h<12?"Late morning":h<14?"Lunchtime":h<18?"Afternoon":"Evening";};
