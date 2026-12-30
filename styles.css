@@ -1418,3 +1418,57 @@ footer>*{min-width:0}
  }
  .hero-slide .heroImage{object-fit:cover!important;object-position:center!important}
 }
+
+
+
+/* Mobile hero photo background with a translucent brand overlay */
+@media(max-width:760px){
+ .hero{
+  position:relative!important;
+  isolation:isolate!important;
+  background:#b9d0b8!important;
+  overflow:hidden!important;
+ }
+ .hero-visual.hero-carousel{
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  width:100%!important;
+  max-width:none!important;
+  height:100%!important;
+  min-height:100%!important;
+  margin:0!important;
+  opacity:1!important;
+  pointer-events:none!important;
+ }
+ .hero-carousel-track,.hero-slide{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+ }
+ .hero-slide .heroImage{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center!important;
+ }
+ .hero-visual.hero-carousel:before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:3!important;
+  pointer-events:none!important;
+  background:linear-gradient(180deg,
+   rgba(185,208,184,.82) 0%,
+   rgba(185,208,184,.72) 42%,
+   rgba(32,61,50,.76) 100%)!important;
+ }
+ .heroText{position:relative!important;z-index:2!important;color:#203d32!important}
+ .heroText>small{color:#304b3d!important}
+ .hero h1,.hero h1 i{color:#203d32!important}
+ .heroText>p{color:#203d32!important}
+}
