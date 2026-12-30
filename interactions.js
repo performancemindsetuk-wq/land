@@ -19,7 +19,9 @@ document.querySelectorAll(".sport-tab").forEach(button=>button.addEventListener(
    card.classList.toggle("is-focused",!all&&i===active);
    card.classList.toggle("is-before",!all&&i===(active+cards.length-1)%cards.length);
    card.classList.toggle("is-after",!all&&i===(active+1)%cards.length);
-   card.setAttribute("aria-hidden",String(!all&&i!==active));
+   card.setAttribute("aria-hidden","false");
+   card.setAttribute("aria-current",String(!all&&i===active));
+   card.tabIndex=all||i===active?0:-1;
   });
   grid.classList.toggle("all-packages",all);
   toggle.textContent=all?"Return to spotlight view":"View all packages";
@@ -29,6 +31,12 @@ document.querySelectorAll(".sport-tab").forEach(button=>button.addEventListener(
  }
  function move(step){active=(active+step+cards.length)%cards.length;render();}
  prev?.addEventListener("click",()=>move(-1));next?.addEventListener("click",()=>move(1));
+ cards.forEach((card,index)=>{
+  card.addEventListener("click",event=>{
+   if(all||index===active||event.target.closest("a,button,summary,input,textarea,select,label"))return;
+   active=index;render();
+  });
+ });
  toggle.addEventListener("click",()=>{all=!all;render();});
  let startX=null;
  grid.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX},{passive:true});
