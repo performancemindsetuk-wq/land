@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#203d32">
+<meta name="description" content="Your private Performance Mindset customer journal. Reflect on your performance, track your mindset and set your next focus.">
+<title>Customer Journal | Performance Mindset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#203d32;--green2:#304b3d;--mint:#b9d0b8;--cream:#f4f1e9;--paper:#fbfaf6;--ink:#1d2923;--muted:#69756c;--line:#e3e7df}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}
+header{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:var(--paper)}
+.brand img{width:145px;height:58px;object-fit:contain}.back{font-size:13px;font-weight:600;color:var(--green)}
+main{max-width:1120px;margin:0 auto;padding:58px 24px 90px}.eyebrow{font-size:10px;letter-spacing:.2em;font-weight:700;color:#66816b}.intro{max-width:700px;margin-bottom:34px}h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em}h1{font-size:clamp(38px,6vw,62px);line-height:1.02;color:var(--green);margin:14px 0}h1 i{font-style:normal;color:#78977c}.intro p{color:var(--muted);line-height:1.8;font-size:15px}
+.panel{background:white;border:1px solid var(--line);padding:clamp(22px,4vw,38px);border-radius:3px;box-shadow:0 18px 50px rgba(32,61,50,.045)}.auth-panel{max-width:520px}.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-bottom:24px}.tab{border:0;background:none;padding:12px 16px;color:var(--muted);font:600 13px "DM Sans";cursor:pointer;border-bottom:2px solid transparent}.tab.active{color:var(--green);border-color:var(--green)}
+label{display:block;font-size:12px;font-weight:600;color:var(--green);margin:15px 0 7px}input,select,textarea{width:100%;border:1px solid #dce2d9;background:#fff;padding:13px 14px;font:14px "DM Sans";color:var(--ink);border-radius:2px}textarea{min-height:115px;resize:vertical;line-height:1.6}input:focus,select:focus,textarea:focus{outline:2px solid #b9d0b8;outline-offset:1px}.btn{border:0;background:var(--green);color:#fff;padding:15px 22px;font:700 12px "DM Sans";letter-spacing:.04em;cursor:pointer;margin-top:18px}.btn:disabled{opacity:.55;cursor:wait}.subtle{font-size:12px;color:var(--muted);line-height:1.6}.text-button{border:0;background:none;color:var(--green);text-decoration:underline;text-underline-offset:3px;font:600 12px "DM Sans";cursor:pointer;padding:8px 0}.status{min-height:22px;color:var(--green);font-size:13px;line-height:1.5}.hidden{display:none!important}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:26px}.welcome{font-size:14px;color:var(--muted)}.welcome strong{display:block;font:600 25px Manrope;color:var(--green);margin-top:4px}.logout{border:1px solid var(--line);background:transparent;padding:11px 16px;font:600 12px "DM Sans";cursor:pointer;color:var(--green)}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:22px;align-items:start}.journal-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}.journal-head h2,.side h2{font-size:25px;color:var(--green);margin:0}.entry-form{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.full{grid-column:1/-1}.range-row{display:grid;grid-template-columns:1fr 45px;align-items:center;gap:12px}.range-row input{padding:0;accent-color:var(--green)}.range-value{text-align:right;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums}.field-hint{font-size:11px;color:var(--muted);margin-top:5px}.entry-list{display:grid;gap:12px;margin-top:16px}.entry{border:1px solid var(--line);padding:18px;background:#fff}.entry-top{display:flex;justify-content:space-between;gap:14px;align-items:start}.entry h3{font-size:17px;margin:0 0 5px;color:var(--green)}.entry time,.entry small{font-size:11px;color:var(--muted)}.entry p{font-size:13px;line-height:1.7;white-space:pre-wrap;margin:13px 0}.entry-metrics{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.entry-actions{display:flex;gap:12px}.entry-actions button{border:0;background:none;color:var(--green);text-decoration:underline;font:600 11px "DM Sans";cursor:pointer;padding:3px}
+.side{background:var(--cream);padding:25px}.side h2{font-size:21px}.side p{font-size:13px;color:#59665c;line-height:1.7}.privacy{border-top:1px solid #dce2d9;margin-top:18px;padding-top:15px;font-size:11px!important}
+.empty{padding:24px;border:1px dashed #cbd5c9;color:var(--muted);font-size:13px;line-height:1.7;text-align:center}
+footer{padding:25px 6%;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){header{height:66px;padding:0 20px}.brand img{width:125px;height:50px}main{padding:42px 18px 65px}.grid{grid-template-columns:1fr}.entry-form{grid-template-columns:1fr}.full{grid-column:auto}.topline{align-items:flex-start}.journal-head{align-items:flex-start}.btn{width:100%}footer{padding:22px 20px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/"><img src="https://raw.githubusercontent.com/performancemindsetuk-wq/land/main/logo-4k.jpg" alt="Performance Mindset"></a><a class="back" href="/">Back to website</a></header>
+<main>
+<div class="intro"><span class="eyebrow">YOUR CUSTOMER SPACE</span><h1>Your performance.<br><i>Your progress.</i></h1><p>A private space to reflect on your performance, recognise patterns and decide what you want to work on next. Your journal is yours to return to whenever you need it.</p></div>
+<section id="auth-view" class="panel auth-panel">
+<div class="tabs"><button class="tab active" id="login-tab" type="button">Sign in</button><button class="tab" id="signup-tab" type="button">Create account</button></div>
+<form id="auth-form"><label for="auth-email">Email address</label><input id="auth-email" name="email" type="email" autocomplete="email" required maxlength="254"><label for="auth-password">Password</label><input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="8"><button class="btn" id="auth-submit" type="submit">Sign in to your journal</button><p class="status" id="auth-status" role="status" aria-live="polite"></p></form>
+<button class="text-button" id="forgot-password" type="button">Forgot your password?</button>
+<p class="subtle">Create an account with the email address you want to use for your private journal. You may be asked to confirm your email before signing in.</p>
+</section>
+<section id="journal-view" class="hidden">
+<div class="topline"><div class="welcome">SIGNED IN AS<strong id="customer-email"></strong></div><button class="logout" id="sign-out" type="button">Sign out</button></div>
+<div class="grid">
+<div>
+<section class="panel">
+<div class="journal-head"><div><span class="eyebrow">PERSONAL REFLECTION</span><h2 id="form-heading">New journal entry</h2></div></div>
+<form id="journal-form" class="entry-form">
+<input type="hidden" name="id">
+<div class="full"><label for="entry-title">Entry title</label><input id="entry-title" name="title" maxlength="120" value="Performance reflection" required></div>
+<div><label for="entry-date">Date</label><input id="entry-date" name="entry_date" type="date" required></div>
+<div><label for="entry-mood">How are you feeling?</label><select id="entry-mood" name="mood"><option>Very positive</option><option>Positive</option><option selected>Steady</option><option>Challenged</option><option>Low</option></select></div>
+<div><label for="confidence">Confidence</label><div class="range-row"><input id="confidence" name="confidence" type="range" min="1" max="10" value="5"><output class="range-value" id="confidence-value">5/10</output></div></div>
+<div><label for="focus">Focus</label><div class="range-row"><input id="focus" name="focus" type="range" min="1" max="10" value="5"><output class="range-value" id="focus-value">5/10</output></div></div>
+<div><label for="composure">Composure</label><div class="range-row"><input id="composure" name="composure" type="range" min="1" max="10" value="5"><output class="range-value" id="composure-value">5/10</output></div></div>
+<div class="full"><label for="reflection">What happened? What went well, and what challenged you?</label><textarea id="reflection" name="reflection" maxlength="5000" required placeholder="Take a moment to reflect honestly. What did you notice about your mindset and performance?"></textarea></div>
+<div class="full"><label for="next-focus">What is your next focus?</label><textarea id="next-focus" name="next_focus" maxlength="1000" placeholder="One thing you want to practise, prepare for or approach differently."></textarea></div>
+<div class="full"><button class="btn" id="save-entry" type="submit">Save journal entry</button><button class="text-button hidden" id="cancel-edit" type="button">Cancel editing</button><p class="status" id="journal-status" role="status" aria-live="polite"></p></div>
+</form>
+</section>
+<section style="margin-top:28px"><div class="journal-head"><div><span class="eyebrow">YOUR JOURNEY</span><h2>Past reflections</h2></div></div><div id="entry-list" class="entry-list"><div class="empty">Your saved reflections will appear here.</div></div></section>
+</div>
+<aside class="side"><span class="eyebrow">A MOMENT TO REFLECT</span><h2>Progress starts with awareness.</h2><p>You do not need every performance to be perfect. The value is in noticing how you respond, recognising what you can learn and choosing one useful next step.</p><p>Use your journal after training, competition, work or any situation where you want to understand your response and keep developing.</p><p class="privacy">Your journal entries are private to your account. Only you can view, edit or delete them through this portal. Avoid including highly sensitive personal information.</p></aside>
+</div>
+</section>
+</main>
+<footer><span>© Performance Mindset</span><span>Train your mind. Elevate your performance.</span><a href="mailto:performancemindsetuk@gmail.com">Contact</a></footer>
+<script type="module" src="./portal.js"></script>
+</body></html>
