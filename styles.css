@@ -182,3 +182,47 @@ main>section:not(.hero){--reveal-delay:0ms}
 
 /* Owner management is now accessed through the private /admin page. */
 details.owner-panel{display:none!important}
+
+/* 2027 desktop art direction: photography first, minimal copy, editorial overlays */
+@media(min-width:1000px){
+ header{height:84px;padding:0 5.5%;background:#f4f1e9f2;backdrop-filter:blur(18px);border-bottom:1px solid #203d3214}
+ .logo img{width:158px;height:62px}
+ nav{gap:34px;font-size:11px;letter-spacing:.02em}
+ .navbutton{padding:15px 22px;border-radius:2px;transition:transform .25s,background .25s}
+ .navbutton:hover{background:#304b3d;transform:translateY(-2px)}
+ .hero{display:block;position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - 84px);height:min(850px,calc(100svh - 84px));padding:0;background:#12271f}
+ .hero-visual{position:absolute;inset:0;z-index:-1;max-height:none;aspect-ratio:auto;background:radial-gradient(ellipse at 68% 42%,#496b55 0%,#203d32 52%,#10241c 100%)}
+ .hero-carousel-track,.hero-slide{position:absolute;inset:0}
+ .hero-carousel .heroImage{width:100%;height:100%;object-fit:contain;object-position:center center;background:transparent}
+ .hero-carousel:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,25,19,.88) 0%,rgba(9,25,19,.68) 26%,rgba(9,25,19,.12) 66%,rgba(9,25,19,.08) 100%),linear-gradient(0deg,rgba(9,25,19,.48),transparent 32%);z-index:1;pointer-events:none}
+ .heroText{position:absolute;z-index:3;left:8.2%;bottom:13%;width:min(510px,42%);padding:0;color:#f4f1e9}
+ .heroText small{display:inline-flex;align-items:center;gap:12px;color:#c7dbc7;font-size:9px;letter-spacing:.23em}
+ .heroText small:before{content:"";display:block;width:30px;height:1px;background:#b9d0b8}
+ .hero h1{font-size:clamp(64px,7.3vw,108px);line-height:.98;letter-spacing:-.075em;margin:25px 0 18px;max-width:620px;text-wrap:balance}
+ .hero h1 i{color:#b9d0b8}
+ .heroText>p{font-size:14px;letter-spacing:.02em;color:#e0e9df;margin:0 0 22px}
+ .hero-actions{gap:0}
+ .hero-actions .button{min-height:58px;padding:0 25px;margin:0;display:inline-flex;align-items:center;gap:28px;font-size:11px;letter-spacing:.02em;border-radius:2px;transition:transform .25s,background .25s}
+ .hero-actions .button:hover{transform:translateY(-3px);background:#d0e1ce}
+ .hero-actions .button span{font-size:17px}
+ .hero-proof{display:none}
+ .hero-carousel .visual-caption{left:auto;right:7.8%;bottom:42px;max-width:310px;padding:14px 18px;background:#142a22b8;border:1px solid #ffffff25;backdrop-filter:blur(12px)}
+ .hero-carousel .visual-caption span{font-size:8px;letter-spacing:.2em}
+ .hero-carousel .visual-caption b{font-size:13px;font-weight:500;letter-spacing:.01em}
+ .hero-carousel-arrow{top:50%;width:46px;height:46px;background:#10251f70;border-color:#ffffff65;backdrop-filter:blur(8px)}
+ .hero-carousel-arrow.prev{left:34px}.hero-carousel-arrow.next{right:34px}
+ .hero-carousel-dots{right:8%;bottom:55px;gap:9px}
+ .hero-dot{width:5px;height:5px}
+ .hero-dot.is-active{width:27px}
+ .hero:before{content:"2027 / THE PERFORMANCE ERA";position:absolute;z-index:2;right:8%;top:8%;color:#f4f1e9b8;font-size:9px;letter-spacing:.24em;border:1px solid #ffffff4a;padding:12px 16px;background:#142a2238;backdrop-filter:blur(10px)}
+ .hero:after{content:"MINDSET  /  MOVEMENT  /  MOMENTUM";position:absolute;z-index:2;left:8.2%;top:8.5%;color:#e4eee2a8;font-size:8px;letter-spacing:.22em;writing-mode:vertical-rl;transform:rotate(180deg)}
+}
+@media(min-width:761px) and (max-width:999px){
+ .hero{grid-template-columns:1fr .9fr;gap:4%;padding:55px 5%}
+ .hero h1{font-size:clamp(44px,6vw,64px)}
+ .hero-carousel .heroImage{object-fit:contain;background:#172e25}
+}
+@media(max-width:760px){
+ .heroText>p{margin-bottom:0}
+ .hero-actions .button{min-height:52px}
+}
