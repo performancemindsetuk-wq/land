@@ -567,3 +567,47 @@ nav .navbutton{font-size:14px}
  .heroText{padding-bottom:34px!important}
  .heroText .hero-actions{margin-bottom:12px}
 }
+
+
+/* Homepage hero refinements: visible mint fade, clean gallery and more space below CTA */
+@media(min-width:761px){
+  .hero{
+    padding-bottom:clamp(110px,12vw,160px)!important;
+  }
+  .heroText{
+    padding-bottom:0!important;
+  }
+  .hero-visual.hero-carousel{
+    overflow:hidden;
+    background:#b9d0b8;
+  }
+  .hero-carousel:after{
+    display:block!important;
+    content:""!important;
+    position:absolute!important;
+    inset:0!important;
+    z-index:2!important;
+    pointer-events:none!important;
+    background:linear-gradient(90deg,
+      #b9d0b8 0%,
+      rgba(185,208,184,.98) 8%,
+      rgba(185,208,184,.88) 20%,
+      rgba(185,208,184,.62) 36%,
+      rgba(185,208,184,.28) 54%,
+      rgba(185,208,184,.08) 70%,
+      transparent 84%)!important;
+  }
+  .hero-carousel .visual-caption,
+  .hero-carousel-dots{
+    display:none!important;
+  }
+}
+@media(max-width:760px){
+  .hero-carousel .visual-caption,
+  .hero-carousel-dots{
+    display:none!important;
+  }
+  .hero{
+    padding-bottom:clamp(58px,10vh,90px)!important;
+  }
+}
