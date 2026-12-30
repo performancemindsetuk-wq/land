@@ -74,3 +74,21 @@
 /* Booking form privacy guidance */
 .booking-privacy{grid-column:1/-1;margin:0;color:#78857b;font-size:10px;line-height:1.6}
 @media(max-width:760px){.booking-privacy{grid-column:1}}
+
+/* Sport specific coaching tabs */
+.sport-focus{background:#f0f2ec}
+.sport-tabs{display:flex;gap:9px;margin:38px 0 0;border-bottom:1px solid #d7e0d6}
+.sport-tab{border:1px solid #cbd8ca;border-bottom:0;background:transparent;color:#53695a;padding:14px 24px;font:700 12px "DM Sans",sans-serif;cursor:pointer}
+.sport-tab.active,.sport-tab:hover{background:#203d32;color:#f4f1e9;border-color:#203d32}
+.sport-panel{background:#fbfaf6;padding:34px;margin-top:0}
+.sport-panel-heading{max-width:720px}
+.sport-panel-heading>span{font-size:9px;letter-spacing:.17em;color:#718577;font-weight:700}
+.sport-panel-heading h3{font:600 clamp(25px,3vw,36px)/1.2 Manrope,sans-serif;color:#203d32;margin:13px 0}
+.sport-panel-heading p{font-size:12px;line-height:1.8;color:#68766b;max-width:650px}
+.sport-points{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.sport-points article{border-top:1px solid #cfd9ce;padding-top:17px}
+.sport-points b{font-size:10px;letter-spacing:.12em;color:#829983}
+.sport-points h4{font:600 16px Manrope,sans-serif;color:#203d32;margin:13px 0 8px}
+.sport-points p,.sport-note{font-size:11px;line-height:1.8;color:#68766b}
+.sport-note{max-width:780px;margin:18px 0 0}
+@media(max-width:760px){.sport-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.sport-tab{padding:13px 8px;font-size:11px}.sport-panel{padding:24px 19px}.sport-points{grid-template-columns:1fr 1fr;gap:20px 14px}}
