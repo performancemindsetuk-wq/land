@@ -861,7 +861,7 @@ nav .navbutton{font-size:14px}
 .service-carousel-controls{display:flex;align-items:center;gap:16px;color:#607467;font-size:10px;font-weight:800;letter-spacing:.14em}
 .service-carousel-controls button{width:42px;height:42px;border:1px solid #b9c8b8;background:#fff;color:#203d32;font-size:25px;line-height:1;cursor:pointer}
 .service-carousel-mode{position:relative;min-height:570px;display:flex;align-items:center;justify-content:center;overflow:hidden;perspective:1200px}
-.service-carousel-mode .service-card{position:absolute;top:50%;left:50%;width:min(62%,650px);min-height:500px;max-height:95%;overflow:auto;transform:translate(-50%,-50%) scale(.82);opacity:.24;filter:brightness(.56) saturate(.65);z-index:1;pointer-events:none;transition:transform .65s cubic-bezier(.2,.75,.2,1),opacity .55s ease,filter .55s ease,box-shadow .55s ease}
+.service-carousel-mode .service-card{position:absolute;top:50%;left:50%;width:min(62%,650px);min-height:500px;max-height:95%;overflow:auto;transform:translate(-50%,-50%) scale(.82);opacity:.24;filter:brightness(.56) saturate(.65);z-index:1;pointer-events:auto;cursor:pointer;transition:transform .65s cubic-bezier(.2,.75,.2,1),opacity .55s ease,filter .55s ease,box-shadow .55s ease}
 .service-carousel-mode .service-card.is-focused{transform:translate(-50%,-50%) scale(1);opacity:1;filter:none;z-index:3;pointer-events:auto;box-shadow:0 28px 80px #14271f35}
 .service-carousel-mode .service-card.is-before{transform:translate(-118%,-50%) scale(.82)}
 .service-carousel-mode .service-card.is-after{transform:translate(18%,-50%) scale(.82)}
@@ -1002,3 +1002,16 @@ nav .navbutton{font-size:14px}
 .moment-nav-button:focus-visible{outline:3px solid #78977d;outline-offset:3px}
 @media(max-width:760px){.moment-navigation{justify-content:flex-start;gap:8px;margin-top:16px}.moment-nav-button{min-height:44px;padding:8px 13px}}
 @media(prefers-reduced-motion:reduce){.moment-nav-button{transition:none}}
+
+
+/* Value first package cards: selectable side tiles and conversation-led pricing */
+.service-carousel-mode .service-card:not(.is-focused){cursor:pointer}
+.service-carousel-mode .service-card:not(.is-focused):hover{opacity:.42;filter:brightness(.72) saturate(.8)}
+.service-card[aria-current="true"]{outline:none}
+.service-pricing-note{display:flex;flex-direction:column;gap:7px;margin-top:17px;padding:16px;background:#edf1e9;border-left:3px solid #9db99f}
+.service-pricing-note small{font-size:9px;letter-spacing:.14em;font-weight:800;color:#607766}
+.service-pricing-note span{font-size:11px;line-height:1.7;color:#58645b}
+.service-featured .service-pricing-note{background:#ffffff12;border-color:#b9d0b8}
+.service-featured .service-pricing-note small{color:#c7dbc7}
+.service-featured .service-pricing-note span{color:#e0e9df}
+@media(max-width:760px){.service-carousel-mode .service-card:not(.is-focused){cursor:pointer}}
