@@ -833,3 +833,49 @@ nav .navbutton{font-size:14px}
  .research-references{padding:45px 22px}
  .research-page footer{flex-wrap:wrap;justify-content:center;text-align:center}
 }
+
+
+/* Mobile alignment: centre the page composition, keep information cards left aligned */
+@media(max-width:760px){
+ main>section:not(.hero){text-align:center}
+ main>section:not(.hero) .two>div,
+ main>section:not(.hero) .service-card,
+ main>section:not(.hero) .calendar-panel,
+ main>section:not(.hero) .slot-panel,
+ main>section:not(.hero) .booking-form,
+ main>section:not(.hero) .about-copy,
+ main>section:not(.hero) .career-story,
+ main>section:not(.hero) .faq-list,
+ main>section:not(.hero) .contact-form-panel,
+ main>section:not(.hero) .contact-direct,
+ main>section:not(.hero) .contact-form,
+ main>section:not(.hero) .research-preview-card,
+ main>section:not(.hero) .research-article article{text-align:left}
+ main>section:not(.hero) .services-heading .two{justify-items:center}
+ main>section:not(.hero) .services-heading .two>p{margin-left:auto;margin-right:auto}
+}
+
+/* Coaching package spotlight carousel */
+.service-view-controls{max-width:1180px;margin:0 auto 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.service-view-toggle{border:1px solid #203d32;background:transparent;color:#203d32;padding:12px 18px;font:700 11px "DM Sans",sans-serif;letter-spacing:.04em;cursor:pointer}
+.service-carousel-controls{display:flex;align-items:center;gap:16px;color:#607467;font-size:10px;font-weight:800;letter-spacing:.14em}
+.service-carousel-controls button{width:42px;height:42px;border:1px solid #b9c8b8;background:#fff;color:#203d32;font-size:25px;line-height:1;cursor:pointer}
+.service-carousel-mode{position:relative;min-height:570px;display:flex;align-items:center;justify-content:center;overflow:hidden;perspective:1200px}
+.service-carousel-mode .service-card{position:absolute;top:50%;left:50%;width:min(62%,650px);min-height:500px;max-height:95%;overflow:auto;transform:translate(-50%,-50%) scale(.82);opacity:.24;filter:brightness(.56) saturate(.65);z-index:1;pointer-events:none;transition:transform .65s cubic-bezier(.2,.75,.2,1),opacity .55s ease,filter .55s ease,box-shadow .55s ease}
+.service-carousel-mode .service-card.is-focused{transform:translate(-50%,-50%) scale(1);opacity:1;filter:none;z-index:3;pointer-events:auto;box-shadow:0 28px 80px #14271f35}
+.service-carousel-mode .service-card.is-before{transform:translate(-118%,-50%) scale(.82)}
+.service-carousel-mode .service-card.is-after{transform:translate(18%,-50%) scale(.82)}
+.service-carousel-mode .service-card.is-focused:hover{transform:translate(-50%,-50%) scale(1)}
+.service-grid.all-packages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-height:0;overflow:visible;perspective:none}
+.service-grid.all-packages .service-card{position:static;width:auto;min-height:0;max-height:none;overflow:visible;transform:none!important;opacity:1!important;filter:none!important;z-index:auto;pointer-events:auto;box-shadow:0 12px 34px #203d3208}
+@media(max-width:760px){
+ .service-view-controls{flex-direction:column;align-items:center;margin-bottom:18px}
+ .service-carousel-controls{gap:24px}
+ .service-carousel-mode{min-height:640px}
+ .service-carousel-mode .service-card{width:min(88%,430px);min-height:560px;max-height:610px;padding:23px}
+ .service-carousel-mode .service-card.is-before{transform:translate(-145%,-50%) scale(.82)}
+ .service-carousel-mode .service-card.is-after{transform:translate(45%,-50%) scale(.82)}
+ .service-grid.all-packages{display:grid;grid-template-columns:1fr;gap:14px;min-height:0}
+ .service-grid.all-packages .service-card{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){.service-carousel-mode .service-card{transition:none}}
