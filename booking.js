@@ -25,9 +25,10 @@ async function load(){
 }
 function draw(){
  const el=$("calendar-days");el.innerHTML="";
- const first=new Date(month.getFullYear(),month.getMonth(),1),offset=(first.getDay()+6)%7,count=new Date(month.getFullYear(),month.getMonth()+1,0).getDate(),available=new Set(slots.map(s=>key(s.starts_at))),today=todayKey();
+ const first=new Date(month.getFullYear(),month.getMonth(),1),today=todayKey(),isCurrent=monthKey(month)===monthKey(parseKey(today)),startDay=isCurrent?parseKey(today).getDate():1,offset=isCurrent?0:(first.getDay()+6)%7,count=new Date(month.getFullYear(),month.getMonth()+1,0).getDate(),available=new Set(slots.map(s=>key(s.starts_at)));
+ const weekdays=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],weekdayStart=isCurrent?(parseKey(today).getDay()+6)%7:0,weekdayRow=document.querySelector(".calendar-weekdays");weekdayRow.innerHTML="";for(let i=0;i<7;i++){const label=document.createElement("span");label.textContent=weekdays[(weekdayStart+i)%7];weekdayRow.append(label);}
  for(let i=0;i<offset;i++){const blank=document.createElement("span");blank.className="calendar-blank";el.append(blank);}
- for(let n=1;n<=count;n++){const k=monthKey(month)+"-"+String(n).padStart(2,"0"),button=document.createElement("button");button.type="button";button.className="calendar-day";button.textContent=n;const past=k<today;button.disabled=past;if(past)button.classList.add("is-past");if(available.has(k)&&!past)button.classList.add("has-slots");if(k===today)button.classList.add("today");if(k===day)button.classList.add("selected");button.setAttribute("aria-label",dateLabel(k)+(past?", past date":available.has(k)?", times available":", check availability"));if(!past)button.addEventListener("click",()=>{day=k;chosen=null;$("booking-form").hidden=true;draw();showSlots();});el.append(button);}
+ for(let n=startDay;n<=count;n++){const k=monthKey(month)+"-"+String(n).padStart(2,"0"),button=document.createElement("button");button.type="button";button.className="calendar-day";button.textContent=n;const past=k<today;button.disabled=past;if(past)button.classList.add("is-past");if(available.has(k)&&!past)button.classList.add("has-slots");if(k===today)button.classList.add("today");if(k===day)button.classList.add("selected");button.setAttribute("aria-label",dateLabel(k)+(past?", past date":available.has(k)?", times available":", check availability"));if(!past)button.addEventListener("click",()=>{day=k;chosen=null;$("booking-form").hidden=true;draw();showSlots();});el.append(button);}
 }
 function showSlots(){
  const list=$("slot-list");list.innerHTML="";
