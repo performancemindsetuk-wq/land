@@ -61,47 +61,50 @@ document.querySelectorAll(".sport-tab").forEach(button=>button.addEventListener(
 })();
 
 
-/* Swipe-first performance story: all four research cards remain available */
-(()=>{
- const story=document.querySelector(".performance-story");
- const rail=story?.querySelector(".performance-timeline");
- if(!rail)return;
- rail.setAttribute("tabindex","0");
- rail.setAttribute("aria-label","Swipe or scroll horizontally through all four performance moments and their research");
- const cards=[...rail.querySelectorAll(".timeline-moment")];
- cards.forEach((card,index)=>{
-  card.removeAttribute("tabindex");card.removeAttribute("role");card.removeAttribute("aria-pressed");
-  card.setAttribute("aria-label","Moment "+(index+1)+": "+(card.querySelector("h3")?.textContent||"Performance moment"));
- });
- rail.addEventListener("keydown",event=>{
-  if(event.target!==rail)return;
-  if(event.key==="ArrowRight"||event.key==="ArrowLeft"){
-   event.preventDefault();
-   rail.scrollBy({left:(event.key==="ArrowRight"?1:-1)*Math.round(rail.clientWidth*.8),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
-  }
- });
-})();
-
-/* Expose the swipe rail as an accessible, keyboard-operable carousel region */
+/* One-card-at-a-time swipe carousel: gesture advances directly to a centred tile */
 (()=>{
  const rail=document.querySelector(".performance-story .performance-timeline");
  if(!rail)return;
+ const cards=[...rail.querySelectorAll(".timeline-moment")];
+ if(!cards.length)return;
+ let active=Math.max(0,cards.findIndex(card=>card.classList.contains("is-current")));
+ let startX=0,startY=0,startTime=0,pointerId=null;
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  rail.setAttribute("role","region");
  rail.setAttribute("aria-roledescription","carousel");
- rail.setAttribute("aria-label","Four performance moments. Swipe or scroll horizontally to read each complete tile.");
+ rail.setAttribute("aria-label","Four performance moments. Swipe left or right to move one centred tile at a time.");
  rail.setAttribute("tabindex","0");
- const cards=[...rail.querySelectorAll(".timeline-moment")];
- cards.forEach((card,index)=>{
-  card.setAttribute("role","group");
-  card.setAttribute("aria-roledescription","slide");
-  card.setAttribute("aria-label","Moment "+(index+1)+" of "+cards.length+": "+(card.querySelector("h3")?.textContent?.trim()||"Performance moment"));
-  card.removeAttribute("aria-hidden");
+ function render(animate=true){
+  cards.forEach((card,index)=>{
+   const selected=index===active;
+   card.classList.toggle("is-swipe-active",selected);
+   card.setAttribute("aria-hidden",String(!selected));
+   card.setAttribute("aria-current",String(selected));
+   card.setAttribute("role","group");
+   card.setAttribute("aria-roledescription","slide");
+   card.setAttribute("aria-label","Moment "+(index+1)+" of "+cards.length+": "+(card.querySelector("h3")?.textContent?.trim()||"Performance moment"));
+   card.inert=!selected;
+  });
+  rail.dataset.activeSlide=String(active+1);
+  rail.style.setProperty("--active-slide",String(active));
+ }
+ function move(direction){active=Math.max(0,Math.min(cards.length-1,active+direction));render();}
+ rail.addEventListener("pointerdown",event=>{
+  if(event.pointerType==="mouse"&&event.button!==0)return;
+  pointerId=event.pointerId;startX=event.clientX;startY=event.clientY;startTime=performance.now();
  });
+ rail.addEventListener("pointerup",event=>{
+  if(pointerId!==event.pointerId)return;
+  const dx=event.clientX-startX,dy=event.clientY-startY,elapsed=performance.now()-startTime;
+  pointerId=null;
+  if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.15)move(dx<0?1:-1);
+ });
+ rail.addEventListener("pointercancel",()=>{pointerId=null;});
  rail.addEventListener("keydown",event=>{
-  if(event.target!==rail)return;
   if(event.key==="ArrowRight"||event.key==="ArrowLeft"){
-   event.preventDefault();
-   rail.scrollBy({left:(event.key==="ArrowRight"?1:-1)*Math.round(rail.clientWidth*.82),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
-  }
+   event.preventDefault();move(event.key==="ArrowRight"?1:-1);
+  } else if(event.key==="Home"){event.preventDefault();active=0;render();}
+  else if(event.key==="End"){event.preventDefault();active=cards.length-1;render();}
  });
+ render(false);
 })();
