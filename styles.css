@@ -1487,3 +1487,8 @@ footer .seasontech-credit:hover,footer .seasontech-credit:focus-visible{color:#f
 footer .footer-founder-photo{width:64px;height:64px;object-fit:cover;object-position:center;border-radius:50%;grid-column:auto;display:block;border:2px solid #b9d0b8}
 footer .footer-founder-name{font-size:12px;font-weight:600;letter-spacing:.04em;color:#f4f1e9;grid-column:auto}
 @media(max-width:600px){footer .footer-founder-photo{width:58px;height:58px}}
+
+
+/* Matthew's profile image beside the contact introduction */
+.contact-founder-photo{width:68px;height:68px;flex:0 0 68px;display:block;object-fit:cover;object-position:center;border-radius:50%;border:2px solid #b9d0b8}
+@media(max-width:600px){.contact-founder-photo{width:60px;height:60px;flex-basis:60px}}
