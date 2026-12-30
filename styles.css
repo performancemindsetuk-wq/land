@@ -739,3 +739,32 @@ nav .navbutton{font-size:14px}
  .evidence-cta .button{width:100%;justify-content:center;min-height:54px}
 }
 @media(min-width:761px){header nav{gap:22px}header nav a{font-size:14px}}
+
+
+/* Compact service overview: keep all three offers comfortably in view at desktop 100% */
+@media(min-width:901px){
+ .services-section{padding-top:42px!important;padding-bottom:42px!important}
+ .services-heading{margin-bottom:24px!important}
+ .services-heading .two{grid-template-columns:1fr 1fr;gap:38px;align-items:end}
+ .services-heading .two h2{font-size:clamp(34px,3.2vw,46px)!important;line-height:1.02}
+ .services-heading .two>p{font-size:13px!important;line-height:1.55!important}
+ .service-grid{gap:14px}
+ .service-card{padding:20px 21px!important}
+ .service-card-top{padding-bottom:13px!important}
+ .service-type{font-size:9px!important;letter-spacing:.12em}
+ .service-number{font-size:12px}
+ .service-card h3{font-size:clamp(21px,1.8vw,25px)!important;margin:17px 0 8px!important;line-height:1.08!important}
+ .service-lead{font-size:12px!important;line-height:1.45!important;margin:0 0 10px!important}
+ .service-card>p:not(.service-lead){font-size:11px!important;line-height:1.6!important;margin-bottom:13px!important}
+ .service-highlights{gap:5px!important;margin-bottom:13px!important}
+ .service-highlights span{font-size:9px!important;padding:5px 7px!important}
+ .service-details summary{min-height:42px!important;font-size:11px!important}
+ .service-link{min-height:42px!important;font-size:11px!important}
+ .services-footnote{max-width:1180px;margin:14px auto 0!important;padding:12px 16px!important;font-size:11px!important;line-height:1.5!important}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .services-section{padding-top:38px!important;padding-bottom:38px!important}
+ .service-card{padding:17px!important}
+ .service-card h3{font-size:21px!important}
+ .service-card>p:not(.service-lead){font-size:10px!important}
+}
