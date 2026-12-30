@@ -1476,3 +1476,8 @@ footer>*{min-width:0}
 /* Subtle footer credit for the website builder */
 footer .seasontech-credit{font-size:10px;color:#b9c6ba;opacity:.78;transition:opacity .2s ease,color .2s ease}
 footer .seasontech-credit:hover,footer .seasontech-credit:focus-visible{color:#f4f1e9;opacity:1;text-decoration:underline;text-underline-offset:3px}
+
+
+/* Let the Beyond sport audience tile span the full width beneath the two tiles above */
+.audience-grid article:last-child{grid-column:1/-1}
+.audience-grid article:last-child p{max-width:none}
