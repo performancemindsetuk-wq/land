@@ -1523,7 +1523,7 @@ footer .footer-founder-name{font-size:12px;font-weight:600;letter-spacing:.04em;
 @media (max-width: 760px) {
   .intro-seo .pillars {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: minmax(0, 1fr);
     align-items: stretch;
     justify-items: stretch;
