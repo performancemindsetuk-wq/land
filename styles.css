@@ -355,3 +355,8 @@ footer{padding:34px 22px}footer a{overflow-wrap:anywhere}
 .service-link{justify-content:flex-start!important}
 .contact-submit{justify-content:center!important}
 .hero-actions .button{gap:0!important}
+
+
+/* Keep the free call badge and supporting line visually separate */
+.booking-intro .free-call-badge{display:inline-flex;margin-bottom:18px}
+.booking-intro .kicker{display:block;margin-top:0;margin-bottom:12px}
