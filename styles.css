@@ -979,3 +979,16 @@ nav .navbutton{font-size:14px}
  @keyframes pulse-ring{50%{transform:scale(1.1);opacity:.65}}
  @keyframes orbit-ring{to{transform:rotate(360deg)}}
 }
+
+
+/* Clear click-to-read anchor behaviour for the four evidence moments */
+.timeline-moment{scroll-margin-top:clamp(82px,10vh,112px);cursor:pointer;border-radius:7px;transition:background .22s ease,box-shadow .22s ease,padding .22s ease}
+.timeline-moment:focus-visible{outline:3px solid #78977d;outline-offset:4px}
+.timeline-moment.is-reading{background:#eef3eb;box-shadow:inset 3px 0 #78977d;padding-left:14px;padding-right:14px}
+.timeline-moment .research-proof{transition:background .22s ease,border-color .22s ease}
+.timeline-moment.is-reading .research-proof{background:#e3ecdf;border-left-width:4px;border-left-color:#304b3d}
+.timeline-moment a{position:relative;z-index:2}
+@media(max-width:760px){
+ .timeline-moment{scroll-margin-top:76px}
+ .timeline-moment.is-reading{padding-left:8px;padding-right:8px}
+}
