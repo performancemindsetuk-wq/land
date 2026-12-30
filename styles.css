@@ -1015,3 +1015,8 @@ nav .navbutton{font-size:14px}
 .service-featured .service-pricing-note small{color:#c7dbc7}
 .service-featured .service-pricing-note span{color:#e0e9df}
 @media(max-width:760px){.service-carousel-mode .service-card:not(.is-focused){cursor:pointer}}
+
+
+/* Desktop hero headline: deliberate two-line lockup */
+.desktop-title-break{display:none;}
+@media (min-width:761px){.desktop-title-break{display:block;}}
