@@ -61,48 +61,23 @@ document.querySelectorAll(".sport-tab").forEach(button=>button.addEventListener(
 })();
 
 
-/* Make each performance timeline moment a focusable anchor experience with clear previous/next navigation */
+/* Swipe-first performance story: all four research cards remain available */
 (()=>{
- const moments=[...document.querySelectorAll(".timeline-moment[id^='performance-moment-']")];
- if(!moments.length)return;
- const reducedMotion=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const story=document.querySelector(".performance-story");
- const stepper=document.createElement("nav");
- stepper.className="moment-stepper";
- stepper.setAttribute("aria-label","Choose a performance moment");
- const stepNames=["Prepare","Commit","Reset","Repeat"];
- const stepButtons=moments.map((moment,index)=>{
-  const button=document.createElement("button");
-  button.type="button";
-  button.className="moment-step";
-  button.innerHTML='<span class="moment-step-number">0'+(index+1)+'</span><span class="moment-step-name">'+stepNames[index]+'</span>';
-  button.addEventListener("click",()=>activate(moment));
-  stepper.append(button);
-  return button;
+ const rail=story?.querySelector(".performance-timeline");
+ if(!rail)return;
+ rail.setAttribute("tabindex","0");
+ rail.setAttribute("aria-label","Swipe or scroll horizontally through all four performance moments and their research");
+ const cards=[...rail.querySelectorAll(".timeline-moment")];
+ cards.forEach((card,index)=>{
+  card.removeAttribute("tabindex");card.removeAttribute("role");card.removeAttribute("aria-pressed");
+  card.setAttribute("aria-label","Moment "+(index+1)+": "+(card.querySelector("h3")?.textContent||"Performance moment"));
  });
- if(story){story.insertBefore(stepper,story.querySelector(".performance-timeline"));}
-
- function activate(moment,shouldScroll=true){
-  moments.forEach(item=>{
-   const active=item===moment;
-   item.classList.toggle("is-reading",active);
-   item.classList.toggle("is-current",active);
-   item.setAttribute("aria-pressed",String(active));
-   const step=stepButtons[moments.indexOf(item)];
-   if(step){step.setAttribute("aria-current",active?"step":"false");step.classList.toggle("is-active",active);}
-
-  });
-  if(shouldScroll)moment.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});
- }
- activate(moments[0],false);
- moments.forEach((moment)=>{
-  moment.addEventListener("click",event=>{
-   if(event.target.closest("a,button"))return;
-   activate(moment);
-  });
-  moment.addEventListener("keydown",event=>{
-   if(event.target.closest("a,button"))return;
-   if(event.key==="Enter"||event.key===" "){event.preventDefault();activate(moment);}
-  });
+ rail.addEventListener("keydown",event=>{
+  if(event.target!==rail)return;
+  if(event.key==="ArrowRight"||event.key==="ArrowLeft"){
+   event.preventDefault();
+   rail.scrollBy({left:(event.key==="ArrowRight"?1:-1)*Math.round(rail.clientWidth*.8),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  }
  });
 })();
