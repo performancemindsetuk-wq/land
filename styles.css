@@ -524,3 +524,7 @@ footer{padding:34px 22px}footer a{overflow-wrap:anywhere}
  header .menu[aria-expanded=true] span:nth-child(2){opacity:0}
  header .menu[aria-expanded=true] span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
 }
+
+
+/* Ensure the mint image wash remains visible behind the hero copy on mobile */
+@media(max-width:760px){.hero-carousel:after{display:block!important;content:""!important;position:absolute!important;inset:0!important;z-index:2!important;pointer-events:none!important;background:linear-gradient(90deg,rgba(185,208,184,.94) 0%,rgba(185,208,184,.84) 58%,rgba(185,208,184,.70) 100%),linear-gradient(0deg,rgba(185,208,184,.24),rgba(185,208,184,.10))!important}.heroText{position:relative;z-index:3}}
