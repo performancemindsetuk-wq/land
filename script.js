@@ -38,3 +38,15 @@ const button=document.querySelector(".menu");const nav=document.querySelector("n
 
 /* Contact enquiry: prepare a structured email in the visitor's email app */
 (()=>{const form=document.querySelector("#contact-enquiry-form");if(!form)return;const status=document.querySelector("#contact-form-status");form.addEventListener("submit",event=>{event.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const fields=[["Name",data.get("name")],["Email",data.get("email")],["Enquiry type",data.get("enquiry_type")],["Interested in",data.get("service")],["Sport or activity",data.get("sport")||"Not specified"],["Message",data.get("message")]];const subject=encodeURIComponent("Website enquiry: "+data.get("service"));const body=encodeURIComponent("Performance Mindset website enquiry\n\n"+fields.map(([label,value])=>label+":\n"+value).join("\n\n")+"\n\nSent via the Performance Mindset website.");status.textContent="Your email app should open with your enquiry ready. Please press Send to deliver it to us.";window.location.href="mailto:performancemindsetuk@gmail.com?subject="+subject+"&body="+body;});})();
+
+
+/* On mobile, every booking call to action lands directly on the date picker */
+document.addEventListener("click",event=>{
+ const link=event.target.closest('a[href="#booking"]');
+ if(!link||!window.matchMedia("(max-width:760px)").matches)return;
+ const calendar=document.querySelector("#booking-calendar");
+ if(!calendar)return;
+ event.preventDefault();
+ history.pushState(null,"","#booking-calendar");
+ calendar.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+},true);
