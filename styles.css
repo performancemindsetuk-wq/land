@@ -1421,56 +1421,46 @@ footer>*{min-width:0}
 
 
 
-/* Mobile hero photo background with a translucent brand overlay */
+/* Mobile hero: retain the photograph with a light mint wash and clear type hierarchy */
 @media(max-width:760px){
  .hero{
   position:relative!important;
   isolation:isolate!important;
   background:#b9d0b8!important;
   overflow:hidden!important;
+  text-align:center!important;
  }
  .hero-visual.hero-carousel{
-  display:block!important;
-  position:absolute!important;
-  inset:0!important;
-  z-index:0!important;
-  width:100%!important;
-  max-width:none!important;
-  height:100%!important;
-  min-height:100%!important;
-  margin:0!important;
-  opacity:1!important;
-  pointer-events:none!important;
+  display:block!important;position:absolute!important;inset:0!important;z-index:0!important;
+  width:100%!important;max-width:none!important;height:100%!important;min-height:100%!important;
+  margin:0!important;opacity:1!important;pointer-events:none!important;
  }
  .hero-carousel-track,.hero-slide{
-  position:absolute!important;
-  inset:0!important;
-  width:100%!important;
-  height:100%!important;
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
  }
  .hero-slide .heroImage{
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  object-fit:cover!important;
-  object-position:center!important;
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center!important;
  }
  .hero-visual.hero-carousel:before{
-  content:""!important;
-  display:block!important;
-  position:absolute!important;
-  inset:0!important;
-  z-index:3!important;
-  pointer-events:none!important;
+  content:""!important;display:block!important;position:absolute!important;inset:0!important;
+  z-index:3!important;pointer-events:none!important;
   background:linear-gradient(180deg,
-   rgba(185,208,184,.82) 0%,
-   rgba(185,208,184,.72) 42%,
-   rgba(32,61,50,.76) 100%)!important;
+   rgba(185,208,184,.12) 0%,
+   rgba(185,208,184,.15) 58%,
+   rgba(185,208,184,.12) 100%)!important;
  }
- .heroText{position:relative!important;z-index:2!important;color:#203d32!important}
- .heroText>small{color:#304b3d!important}
- .hero h1,.hero h1 i{color:#203d32!important}
+ .heroText{
+  position:relative!important;z-index:2!important;color:#203d32!important;
+  width:100%!important;max-width:620px!important;margin-inline:auto!important;
+  text-align:center!important;
+ }
+ .heroText>small{color:#203d32!important}
+ .hero h1{color:#203d32!important}
+ .hero h1 .hero-title-line:first-child{color:#203d32!important}
+ .hero h1 .hero-title-line:not(:first-child){color:#fff!important}
  .heroText>p{color:#203d32!important}
+ .hero-actions{justify-content:center!important}
 }
 
 /* Subtle footer credit for the website builder */
