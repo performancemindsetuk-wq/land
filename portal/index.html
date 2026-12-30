@@ -32,7 +32,7 @@ footer{padding:25px 6%;border-top:1px solid var(--line);font-size:11px;color:var
 <section id="auth-view" class="panel auth-panel">
 <div class="tabs"><button class="tab active" id="login-tab" type="button">Sign in</button><button class="tab" id="signup-tab" type="button">Create account</button></div>
 <form id="auth-form"><label for="auth-email">Email address</label><input id="auth-email" name="email" type="email" autocomplete="email" required maxlength="254"><label for="auth-password">Password</label><input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="8"><button class="btn" id="auth-submit" type="submit">Sign in to your journal</button><p class="status" id="auth-status" role="status" aria-live="polite"></p></form>
-<button class="text-button" id="forgot-password" type="button">Forgot your password?</button>
+<button class="text-button" id="forgot-password" type="button">Forgot your password?</button><form id="reset-form" class="hidden"><label for="new-password">New password</label><input id="new-password" type="password" minlength="8" autocomplete="new-password" required><button class="btn" type="submit">Update password</button><p class="status" id="reset-status" role="status"></p></form>
 <p class="subtle">Create an account with the email address you want to use for your private journal. You may be asked to confirm your email before signing in.</p>
 </section>
 <section id="journal-view" class="hidden">
