@@ -1686,3 +1686,50 @@ footer .footer-founder-name{font-size:12px;font-weight:600;letter-spacing:.04em;
  .performance-story .moment-step-number{font-size:10px!important}
  .performance-story .moment-step-name{font-size:8px!important}
 }
+
+
+/* Swipe-first science story: four complete, always-available research tiles */
+.performance-story .moment-stepper,
+.performance-story .moment-navigation{display:none!important}
+.performance-story .performance-timeline{
+ display:flex!important;flex-direction:row!important;align-items:stretch!important;gap:16px!important;
+ overflow-x:auto!important;overflow-y:hidden!important;padding:18px 18px 28px!important;
+ scroll-snap-type:x mandatory!important;scroll-padding-inline:18px!important;
+ overscroll-behavior-inline:contain!important;-webkit-overflow-scrolling:touch!important;
+ scrollbar-width:thin!important;cursor:grab!important;
+}
+.performance-story .performance-timeline:active{cursor:grabbing!important}
+.performance-story .timeline-moment,
+.performance-story .timeline-moment.is-current,
+.performance-story .timeline-moment.is-reading{
+ display:flex!important;flex:0 0 min(78%,620px)!important;flex-direction:column!important;
+ align-items:stretch!important;gap:14px!important;min-width:0!important;height:auto!important;
+ margin:0!important;padding:22px!important;border:1px solid #dce6da!important;
+ border-radius:12px!important;background:#fff!important;scroll-snap-align:start!important;scroll-snap-stop:always!important;
+}
+.performance-story .timeline-moment .timeline-copy{
+ display:flex!important;position:static!important;flex-direction:column!important;width:100%!important;min-width:0!important;
+}
+.performance-story .timeline-moment .timeline-visual{
+ display:flex!important;position:relative!important;min-height:140px!important;width:100%!important;margin:0!important;
+}
+.performance-story .timeline-moment .research-proof{position:static!important;display:block!important;width:100%!important;margin-top:16px!important}
+.performance-story .performance-timeline:focus-visible{outline:3px solid #78977d!important;outline-offset:3px!important}
+.performance-story .story-opening::after{
+ content:"SWIPE LEFT OR RIGHT TO EXPLORE ALL FOUR";margin-left:auto;color:#54715d;font-size:10px;font-weight:800;letter-spacing:.08em;
+}
+@media(max-width:760px){
+ .performance-story .performance-timeline{gap:12px!important;padding:12px 12px 22px!important;scroll-padding-inline:12px!important}
+ .performance-story .timeline-moment,
+ .performance-story .timeline-moment.is-current,
+ .performance-story .timeline-moment.is-reading{flex-basis:88%!important;padding:18px!important}
+ .performance-story .timeline-moment .timeline-visual{min-height:120px!important}
+ .performance-story .story-opening{flex-wrap:wrap!important;gap:8px!important}
+ .performance-story .story-opening::after{width:100%;margin-left:0}
+}
+@media(max-width:360px){
+ .performance-story .timeline-moment,
+ .performance-story .timeline-moment.is-current,
+ .performance-story .timeline-moment.is-reading{flex-basis:91%!important;padding:15px!important}
+}
+@media(prefers-reduced-motion:reduce){.performance-story .performance-timeline{scroll-behavior:auto!important}}
