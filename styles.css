@@ -344,3 +344,14 @@ footer{padding:34px 22px}footer a{overflow-wrap:anywhere}
 }
 @media(max-width:380px){header{padding:0 15px}.heroText{padding:44px 19px 34px}.hero h1{font-size:43px}.booking-section,.section{padding-left:17px;padding-right:17px}.services-section,.contact-section{padding-left:16px;padding-right:16px}.service-card{padding:21px 18px}}
 @media(prefers-reduced-motion:reduce){.service-card,.contact-submit,.hero-carousel-arrow{transition:none}.service-detail-content{animation:none}}
+
+
+/* Refined visual finish: remove decorative arrows and ornamental line work */
+.hero-carousel-arrow{display:none!important}
+.sport-visual{display:none!important}
+.sport-focus:before{display:none!important}
+.shot-path,.flag{display:none!important}
+.heroText small:before{display:none!important}
+.service-link{justify-content:flex-start!important}
+.contact-submit{justify-content:center!important}
+.hero-actions .button{gap:0!important}
