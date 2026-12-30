@@ -700,3 +700,42 @@ nav .navbutton{font-size:14px}
     color:#fff!important;
   }
 }
+
+
+/* Evidence section: research-led editorial layout */
+.evidence-section{background:#eaf0e7;color:#203d32}
+.evidence-heading{max-width:1120px;margin:0 auto 42px}
+.evidence-heading .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.evidence-heading .two>div p{margin:0 0 14px;color:#586b5d;font-size:15px;line-height:1.8}
+.evidence-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1120px;margin:0 auto}
+.evidence-stats article{padding:30px 28px;background:#f8f7f1;border:1px solid #dce6da;border-radius:9px}
+.evidence-number{display:block;margin-bottom:20px;color:#719477;font:800 52px/.95 Manrope,sans-serif;letter-spacing:-.07em}
+.evidence-stats h3{margin:0 0 12px;font:700 20px/1.2 Manrope,sans-serif;letter-spacing:-.035em}
+.evidence-stats p{margin:0 0 20px;color:#586b5d;font-size:13px;line-height:1.75}
+.evidence-stats a{display:inline-flex;color:#203d32;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.evidence-practice{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:start;max-width:1120px;margin:58px auto 0;padding:38px;background:#203d32;color:#f4f1e9;border-radius:9px}
+.evidence-practice h3{margin:15px 0 12px;font:700 clamp(25px,3vw,36px)/1.08 Manrope,sans-serif;letter-spacing:-.05em}
+.evidence-practice>div>p{margin:0;color:#dce7dc;font-size:13px;line-height:1.8}
+.evidence-practice .kicker{color:#b9d0b8}
+.evidence-skills{display:grid;gap:0}
+.evidence-skills span{display:flex;gap:17px;align-items:center;padding:13px 0;border-bottom:1px solid #ffffff25;color:#f4f1e9;font-size:13px}
+.evidence-skills b{color:#b9d0b8;font-size:10px;letter-spacing:.1em}
+.evidence-caveat{max-width:1120px;margin:22px auto 0;color:#68766b;font-size:11px;line-height:1.7}
+.evidence-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1120px;margin:38px auto 0;padding-top:28px;border-top:1px solid #203d3220}
+.evidence-cta h3{max-width:600px;margin:9px 0 0;font:700 clamp(22px,2.8vw,31px)/1.15 Manrope,sans-serif;letter-spacing:-.04em}
+.evidence-cta .button{flex:none}
+@media(max-width:760px){
+ .evidence-heading{margin-bottom:27px}
+ .evidence-heading .two{display:block}
+ .evidence-heading .two>div{margin-top:15px}
+ .evidence-heading .two>div p{font-size:14px}
+ .evidence-stats{grid-template-columns:1fr;gap:10px}
+ .evidence-stats article{padding:23px 20px}
+ .evidence-number{font-size:43px;margin-bottom:13px}
+ .evidence-practice{grid-template-columns:1fr;gap:20px;margin-top:28px;padding:24px 20px}
+ .evidence-skills span{font-size:12px}
+ .evidence-caveat{font-size:10px}
+ .evidence-cta{align-items:stretch;flex-direction:column;margin-top:27px}
+ .evidence-cta .button{width:100%;justify-content:center;min-height:54px}
+}
+@media(min-width:761px){header nav{gap:22px}header nav a{font-size:14px}}
