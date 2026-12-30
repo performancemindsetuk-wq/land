@@ -1807,3 +1807,44 @@ html,body{max-width:100%!important;overflow-x:clip!important;overscroll-behavior
 @media(prefers-reduced-motion:reduce){
  .performance-story .performance-timeline{scroll-behavior:auto!important;scroll-snap-type:x proximity!important}
 }
+
+
+/* Mobile performance-story: gesture-driven, single centred card (not a scroll rail) */
+@media(max-width:760px){
+ .performance-story .performance-timeline{
+  position:relative!important;display:block!important;box-sizing:border-box!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  height:auto!important;min-height:0!important;padding:14px!important;
+  overflow:hidden!important;overflow-x:hidden!important;overflow-y:visible!important;
+  scroll-snap-type:none!important;scroll-padding:0!important;overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:auto!important;scrollbar-width:none!important;
+  touch-action:pan-y pinch-zoom!important;cursor:default!important;
+ }
+ .performance-story .performance-timeline::-webkit-scrollbar{display:none!important}
+ .performance-story .timeline-moment,
+ .performance-story .timeline-moment.is-current,
+ .performance-story .timeline-moment.is-reading{
+  display:none!important;position:relative!important;box-sizing:border-box!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;flex:none!important;scroll-snap-align:none!important;
+ }
+ .performance-story .timeline-moment.is-swipe-active{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0 auto!important;animation:performance-card-arrive .22s ease-out both!important;
+ }
+ .performance-story .timeline-moment.is-swipe-active .timeline-copy,
+ .performance-story .timeline-moment.is-swipe-active .research-proof{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+ }
+ .performance-story .timeline-moment.is-swipe-active .research-proof{display:block!important}
+ .performance-story .timeline-moment.is-swipe-active .timeline-visual{display:flex!important}
+ .performance-story .performance-timeline:focus-visible{outline:3px solid #78977d!important;outline-offset:3px!important}
+}
+@keyframes performance-card-arrive{
+ from{opacity:.72;transform:translateX(12px)}
+ to{opacity:1;transform:translateX(0)}
+}
+@media(prefers-reduced-motion:reduce){
+ .performance-story .timeline-moment.is-swipe-active{animation:none!important}
+}
