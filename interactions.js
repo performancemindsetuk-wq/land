@@ -70,10 +70,12 @@ document.querySelectorAll(".sport-tab").forEach(button=>button.addEventListener(
   moments.forEach(item=>{
    const active=item===moment;
    item.classList.toggle("is-reading",active);
+   item.classList.toggle("is-current",active);
    item.setAttribute("aria-pressed",String(active));
   });
   moment.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});
  }
+ activate(moments[0]);
  moments.forEach((moment,index)=>{
   const copy=moment.querySelector(".timeline-copy");
   if(copy){
@@ -98,7 +100,7 @@ document.querySelectorAll(".sport-tab").forEach(button=>button.addEventListener(
     next.addEventListener("click",()=>activate(moments[index+1]));
     nav.append(next);
    }
-   copy.append(nav);
+   moment.append(nav);
   }
   moment.addEventListener("click",event=>{
    if(event.target.closest("a,button"))return;
