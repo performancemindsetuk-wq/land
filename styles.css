@@ -1394,3 +1394,27 @@ footer>*{min-width:0}
  }
  .heroText{position:relative!important;z-index:3!important}
 }
+
+
+
+/* Desktop hero photography runs flush to the viewport edge at every screen width */
+@media(min-width:761px){
+ .hero{position:relative!important;overflow:hidden!important}
+ .hero-visual.hero-carousel{
+  position:absolute!important;
+  top:0!important;
+  right:0!important;
+  bottom:0!important;
+  left:34%!important;
+  width:auto!important;
+  max-width:none!important;
+  height:100%!important;
+  margin:0!important;
+ }
+ .hero-carousel-track,.hero-slide,.hero-slide .heroImage{
+  width:100%!important;
+  max-width:none!important;
+  height:100%!important;
+ }
+ .hero-slide .heroImage{object-fit:cover!important;object-position:center!important}
+}
