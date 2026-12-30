@@ -360,3 +360,109 @@ footer{padding:34px 22px}footer a{overflow-wrap:anywhere}
 /* Keep the free call badge and supporting line visually separate */
 .booking-intro .free-call-badge{display:inline-flex;margin-bottom:18px}
 .booking-intro .kicker{display:block;margin-top:0;margin-bottom:12px}
+
+
+/* Mobile homepage: full viewport photographic hero with clear conversion path */
+@media(max-width:760px){
+  .hero{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    width:100%;
+    height:calc(100svh - 72px);
+    min-height:560px;
+    max-height:900px;
+    padding:34px 25px 46px;
+    overflow:hidden;
+    isolation:isolate;
+    background:#203d32;
+  }
+  .hero-visual.hero-carousel{
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    width:100%;
+    height:100%;
+    max-height:none;
+    min-height:0;
+    aspect-ratio:auto;
+    background:#203d32;
+  }
+  .hero-carousel-track,.hero-slide{position:absolute;inset:0;width:100%;height:100%}
+  .hero-carousel .heroImage{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    background:#203d32;
+    filter:saturate(.82);
+  }
+  .hero-carousel:after{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:2;
+    pointer-events:none;
+    background:linear-gradient(90deg,rgba(185,208,184,.91) 0%,rgba(185,208,184,.78) 54%,rgba(185,208,184,.40) 100%),linear-gradient(0deg,rgba(32,61,50,.16),transparent 55%);
+  }
+  .heroText{
+    position:relative;
+    z-index:3;
+    order:0;
+    width:100%;
+    max-width:620px;
+    padding:0;
+    margin:0;
+    text-align:left;
+  }
+  .heroText>small{
+    margin:0 0 20px;
+    color:#203d32;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:.17em;
+  }
+  .hero h1{
+    max-width:560px;
+    margin:0;
+    color:#183629;
+    font-size:clamp(49px,13vw,76px);
+    font-weight:800;
+    line-height:.94;
+    letter-spacing:-.075em;
+    text-wrap:balance;
+  }
+  .hero h1 i{color:#fff;font-style:normal}
+  .heroText>p{
+    max-width:340px;
+    margin:22px 0 28px;
+    color:#203d32;
+    font-size:17px;
+    line-height:1.45;
+    font-weight:700;
+  }
+  .hero-actions{display:block}
+  .hero-actions .button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:60px;
+    margin:0;
+    padding:0 25px;
+    border:2px solid #203d32;
+    border-radius:3px;
+    background:#203d32;
+    color:#fff;
+    font-size:14px;
+    font-weight:800;
+    letter-spacing:.01em;
+    box-shadow:0 10px 28px rgba(20,43,32,.18);
+  }
+  .hero-carousel .visual-caption,.hero-carousel-dots{display:none!important}
+}
+@media(max-width:380px){
+  .hero{padding-left:20px;padding-right:20px}
+  .hero h1{font-size:clamp(46px,13vw,58px)}
+}
