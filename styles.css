@@ -1108,3 +1108,17 @@ nav .navbutton{font-size:14px}
   .heroText{padding:clamp(32px,4vw,72px)!important}
   .hero h1{font-size:clamp(42px,4.35vw,66px)!important}
 }
+
+
+/* Desktop hero headline: three deliberate lines */
+@media(min-width:761px){
+  .hero{grid-template-columns:minmax(0,55%) minmax(0,45%)!important}
+  .heroText{width:100%;max-width:none!important;padding:clamp(24px,3.5vw,64px)!important}
+  .hero h1{width:100%;max-width:none!important;font-size:clamp(38px,4.15vw,64px)!important;line-height:1.02!important;letter-spacing:-.055em!important;text-wrap:initial!important}
+  .hero h1 .hero-title-line{display:block;white-space:nowrap}
+  .hero h1 i{font-style:normal}
+}
+@media(min-width:1000px){
+  .heroText{padding:clamp(32px,4vw,72px)!important}
+  .hero h1{font-size:clamp(42px,4.25vw,66px)!important}
+}
