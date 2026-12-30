@@ -1517,3 +1517,97 @@ footer .footer-founder-name{font-size:12px;font-weight:600;letter-spacing:.04em;
  .expenses-card{padding:18px}
  .expenses-card li{grid-template-columns:minmax(0,1fr);gap:3px;padding:12px 0}
 }
+
+
+/* Mobile accessibility and alignment fixes for the Why Mindset Works tiles */
+@media (max-width: 760px) {
+  .intro-seo .pillars {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    align-items: stretch;
+    justify-items: stretch;
+    gap: 14px;
+    width: 100%;
+  }
+  .intro-seo .pillars > .insight-pillar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    min-height: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 18px 14px 16px;
+    border: 1px solid #d5dfd3;
+    border-radius: 6px;
+    background: #fbfaf6;
+    text-align: left;
+    overflow-wrap: anywhere;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .intro-seo .pillars > .insight-pillar .pillar-icon {
+    flex: 0 0 auto;
+  }
+  .intro-seo .pillars > .insight-pillar h3 {
+    margin: 13px 0 7px;
+    line-height: 1.2;
+  }
+  .intro-seo .pillars > .insight-pillar p {
+    margin: 0;
+    line-height: 1.6;
+  }
+  .intro-seo .pillars > .insight-pillar .pillar-prompt {
+    margin-top: auto;
+    padding-top: 12px;
+    line-height: 1.4;
+  }
+  .intro-seo .pillars > .insight-pillar.is-active {
+    border-color: #78977d;
+    box-shadow: inset 0 0 0 1px #78977d;
+  }
+  .intro-seo .pillars > .insight-pillar.is-active:after {
+    margin-top: 10px;
+  }
+  .intro-seo .pillars > .insight-pillar:focus {
+    outline: none;
+  }
+  .intro-seo .pillars > .insight-pillar:focus-visible {
+    outline: 3px solid #203d32;
+    outline-offset: 3px;
+    position: relative;
+    z-index: 1;
+  }
+  .intro-seo .pillar-evidence {
+    min-width: 0;
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .intro-seo .pillar-evidence-result {
+    min-width: 0;
+  }
+}
+@media (max-width: 360px) {
+  .intro-seo .pillars {
+    gap: 10px;
+  }
+  .intro-seo .pillars > .insight-pillar {
+    padding: 15px 11px 13px;
+  }
+  .intro-seo .pillars > .insight-pillar h3 {
+    font-size: 16px;
+  }
+  .intro-seo .pillars > .insight-pillar p {
+    font-size: 11px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .intro-seo .pillars > .insight-pillar:hover {
+    transform: translateY(-3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-seo .pillars > .insight-pillar {
+    transition: none;
+  }
+}
