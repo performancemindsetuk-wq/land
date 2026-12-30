@@ -1472,3 +1472,7 @@ footer>*{min-width:0}
  .hero h1,.hero h1 i{color:#203d32!important}
  .heroText>p{color:#203d32!important}
 }
+
+/* Subtle footer credit for the website builder */
+footer .seasontech-credit{font-size:10px;color:#b9c6ba;opacity:.78;transition:opacity .2s ease,color .2s ease}
+footer .seasontech-credit:hover,footer .seasontech-credit:focus-visible{color:#f4f1e9;opacity:1;text-decoration:underline;text-underline-offset:3px}
