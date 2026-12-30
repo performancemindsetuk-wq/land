@@ -10,7 +10,7 @@ const key=iso=>new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let month=new Date(new Date().getFullYear(),new Date().getMonth(),1),slots=[],day=todayKey(),chosen=null;
 const currentMonth=()=>new Date(new Date().getFullYear(),new Date().getMonth(),1);
-const period=t=>{const h=Number(timeLabel(t).slice(0,2));return h<10?"Early morning":h<12?"Late morning":h<14?"Lunchtime":"Afternoon";};
+const period=t=>{const h=Number(timeLabel(t).slice(0,2));return h<10?"Early morning":h<12?"Late morning":h<14?"Lunchtime":h<18?"Afternoon":"Evening";};
 async function load(){
  const now=new Date(),monthStart=new Date(month.getFullYear(),month.getMonth(),1),monthEnd=new Date(month.getFullYear(),month.getMonth()+1,1);
  $("calendar-month").textContent=month.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
@@ -36,7 +36,7 @@ function showSlots(){
  const items=slots.filter(s=>key(s.starts_at)===day&&new Date(s.starts_at)>new Date()).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));
  $("slot-help").textContent=items.length?"Select a 30 minute appointment. All times are shown in UK local time.":"No appointment times are currently available for this date. Choose another highlighted date or check a later month.";
  if(!items.length){list.innerHTML='<div class="slot-empty">There are no published times for this date. Available dates are highlighted in the calendar.</div>';return;}
- const groups=["Early morning","Late morning","Lunchtime","Afternoon"];
+ const groups=["Early morning","Late morning","Lunchtime","Afternoon","Evening"];
  groups.forEach(group=>{const groupItems=items.filter(s=>period(s.starts_at)===group);if(!groupItems.length)return;const section=document.createElement("section");section.className="slot-group";const heading=document.createElement("h4");heading.textContent=group;const buttons=document.createElement("div");buttons.className="slot-list";groupItems.forEach(s=>{const b=document.createElement("button");b.type="button";b.className="time-slot"+(chosen?.id===s.id?" selected":"");b.textContent=timeLabel(s.starts_at);b.addEventListener("click",()=>{chosen=s;showSlots();$("chosen-slot").textContent=dateLabel(day)+" at "+timeLabel(s.starts_at)+" UK time";$("booking-form").hidden=false;$("booking-message").textContent="";});buttons.append(b);});section.append(heading,buttons);list.append(section);});
 }
 $("month-prev").onclick=()=>{const prev=new Date(month.getFullYear(),month.getMonth()-1,1);if(prev>=currentMonth()){month=prev;day=todayKey();chosen=null;$("booking-form").hidden=true;load();}};
