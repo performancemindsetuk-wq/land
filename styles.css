@@ -513,3 +513,14 @@ footer{padding:34px 22px}footer a{overflow-wrap:anywhere}
  .founder-intro a{min-height:38px;padding:0 12px;font-size:10px}
 }
 @media(max-width:380px){.founder-intro{grid-template-columns:1fr}.founder-intro>img{height:190px;object-position:center 22%}}
+
+
+/* Three line contemporary mobile navigation icon */
+@media(max-width:760px){
+ header .menu{gap:4px;align-content:center}
+ header .menu:before,header .menu:after{content:none!important}
+ header .menu span{display:block;width:18px;height:1.5px;border-radius:2px;background:#203d32;transition:transform .2s,opacity .2s}
+ header .menu[aria-expanded=true] span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+ header .menu[aria-expanded=true] span:nth-child(2){opacity:0}
+ header .menu[aria-expanded=true] span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+}
