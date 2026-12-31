@@ -1853,14 +1853,26 @@ html,body{max-width:100%!important;overflow-x:clip!important;overscroll-behavior
 .booking-assessment-invite{margin:22px auto 0;padding:22px;max-width:620px;background:#edf2eb;border-left:3px solid #78947d;text-align:left}.booking-assessment-invite strong{font:600 16px Manrope,sans-serif;color:#203d32}.booking-assessment-invite p{font-size:12px;line-height:1.7;color:#59685e}.booking-assessment-invite .button{margin-top:4px}
 @media print{header,footer,.tools-hero,.tool-intro,.tool-section-heading,.planner-form,.planner-actions,.tools-cta,.training-tabs{display:none!important}.planner-section{padding:0!important}.planner-layout{display:block!important}.planner-preview{border:0!important}.plan-content{padding:0!important}.plan-block{break-inside:avoid}.plan-edit-label textarea{border:0!important}}
 
-/* Booking journey guidance: gently highlight available time groups after a date is chosen. */
+
+/* Clear but gentle guidance around the available-time selection. */
 .slot-panel.is-guided{
-  border:1px solid #a8dfc8;
-  border-radius:12px;
-  box-shadow:0 0 0 4px rgba(168,223,200,.24);
-  background:linear-gradient(180deg,#f5fcf8 0%,#fff 100%);
-  transition:border-color .25s ease,box-shadow .25s ease,background .25s ease;
+  border:1.5px solid #b7e4d0 !important;
+  border-radius:14px !important;
+  outline:3px solid rgba(183,228,208,.22);
+  outline-offset:2px;
+  background:#f8fcf9 !important;
+  box-shadow:none !important;
+  transition:background .2s ease,border-color .2s ease;
 }
-.slot-panel.is-guided .slot-group{background:rgba(220,246,234,.38);border-radius:9px;padding:10px}
-#booking-form{scroll-margin-top:28px}
+.slot-panel.is-guided .slot-group{
+  background:transparent;
+  border-radius:10px;
+  padding:8px;
+}
+.slot-panel .time-slot.selected{
+  background:#e5f5ed !important;
+  border:1.5px solid #9bd5b9 !important;
+  color:#203d32 !important;
+}
+#booking-form{scroll-margin-top:24px}
 @media(prefers-reduced-motion:reduce){.slot-panel.is-guided{transition:none}}
