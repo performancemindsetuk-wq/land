@@ -1848,3 +1848,7 @@ html,body{max-width:100%!important;overflow-x:clip!important;overscroll-behavior
 @media(prefers-reduced-motion:reduce){
  .performance-story .timeline-moment.is-swipe-active{animation:none!important}
 }
+
+/* Free tools follow-up and print layout */
+.booking-assessment-invite{margin:22px auto 0;padding:22px;max-width:620px;background:#edf2eb;border-left:3px solid #78947d;text-align:left}.booking-assessment-invite strong{font:600 16px Manrope,sans-serif;color:#203d32}.booking-assessment-invite p{font-size:12px;line-height:1.7;color:#59685e}.booking-assessment-invite .button{margin-top:4px}
+@media print{header,footer,.tools-hero,.tool-intro,.tool-section-heading,.planner-form,.planner-actions,.tools-cta,.training-tabs{display:none!important}.planner-section{padding:0!important}.planner-layout{display:block!important}.planner-preview{border:0!important}.plan-content{padding:0!important}.plan-block{break-inside:avoid}.plan-edit-label textarea{border:0!important}}
