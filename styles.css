@@ -1899,12 +1899,16 @@ html,body{max-width:100%!important;overflow-x:clip!important;overscroll-behavior
 @media(prefers-reduced-motion:reduce){.booking-learn-link{transition:none}}
 
 
-/* Meet Matt: the visible and unseen sides of performance */
+/* Meet Matt: keep the original portrait alongside the two story images */
 .about-story-visual{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
 .about-story-slide{margin:0;min-width:0}
 .about-story-slide img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
 .about-story-slide figcaption{padding:10px 2px 0;color:#53695a;font-size:11px;line-height:1.5}
+.about-story-portrait{grid-column:1/-1}
+.about-story-portrait img{aspect-ratio:4/3;object-fit:cover}
 @media(max-width:760px){
  .about-story-visual{position:static;grid-template-columns:1fr 1fr;gap:8px}
+ .about-story-portrait{grid-column:1/-1}
  .about-story-slide figcaption{font-size:10px}
 }
+
