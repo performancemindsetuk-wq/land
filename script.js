@@ -50,3 +50,24 @@ document.addEventListener("click",event=>{
  history.pushState(null,"","#booking-calendar");
  calendar.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 },true);
+
+
+/* Switch between the visible wins and the unseen mental side */
+(()=>{
+ const panel=document.querySelector("#wins-reveal");
+ if(!panel)return;
+ const image=panel.querySelector("#wins-reveal-image");
+ const caption=panel.querySelector("#wins-reveal-caption");
+ const hint=panel.querySelector("#wins-reveal-hint");
+ const tabs=[...panel.querySelectorAll("[data-story]")];
+ const stories={
+  seen:{src:"https://raw.githubusercontent.com/performancemindsetuk-wq/land/main/see-post-1.jpg",alt:"What you see: the visible achievement and success",caption:"The wins, the milestones and the moments everyone celebrates.",hint:"Now reveal what can sit behind those moments."},
+  unseen:{src:"https://raw.githubusercontent.com/performancemindsetuk-wq/land/main/see-post-2.jpg",alt:"What you don't see: the mental challenges behind performance",caption:"The self-doubt, overthinking, fear of mistakes and negative thoughts that can sit behind performance.",hint:"The mental side matters just as much as the result."}
+ };
+ tabs.forEach(tab=>tab.addEventListener("click",()=>{
+  const story=stories[tab.dataset.story];
+  if(!story)return;
+  image.src=story.src;image.alt=story.alt;caption.textContent=story.caption;hint.textContent=story.hint;
+  tabs.forEach(item=>{const active=item===tab;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));});
+ }));
+})();
