@@ -60,7 +60,7 @@ document.addEventListener("click",event=>{
  const divider=document.querySelector("#wins-compare-divider");
  const hint=document.querySelector("#wins-reveal-hint");
  if(!frame||!range||!reveal||!divider)return;
- let value=50,dragging=false;
+ let value=28,dragging=false;
  function setValue(next,announce){
   value=Math.max(0,Math.min(100,next));
   frame.style.setProperty("--reveal",value+"%");
@@ -82,5 +82,5 @@ document.addEventListener("click",event=>{
  const stop=()=>{dragging=false;};
  frame.addEventListener("pointerup",stop);frame.addEventListener("pointercancel",stop);
  range.addEventListener("input",()=>setValue(Number(range.value),true));
- setValue(50,false);
+ setValue(28,false);
 })();
