@@ -1928,3 +1928,26 @@ html,body{max-width:100%!important;overflow-x:clip!important;overscroll-behavior
 .wins-reveal-frame figcaption{padding:12px 0 0;color:#53695a;font-size:12px;line-height:1.6}
 .wins-reveal-hint{font-size:11px;color:#718577;margin:10px 0 0}
 @media(max-width:760px){.wins-reveal{padding:20px 16px}.wins-reveal-switch{gap:6px}.wins-reveal-tab{padding:10px 13px}.wins-reveal-frame img{max-height:none}}
+
+
+/* Meet Matt: centred, screen-fitted before/after image comparison */
+.wins-reveal{display:flex;flex-direction:column;align-items:center;text-align:center}
+.wins-reveal-intro{margin-inline:auto}
+.wins-compare-wrap{width:100%;display:flex;flex-direction:column;align-items:center}
+.wins-compare-labels{width:min(100%,720px);display:flex;justify-content:space-between;gap:12px;margin:8px 0 9px;color:#526b58;font-size:10px;font-weight:800;letter-spacing:.1em}
+.wins-compare{--reveal:50%;position:relative;width:min(100%,720px);height:min(62svh,680px);min-height:230px;margin-inline:auto;overflow:hidden;background:#e5e9e1;touch-action:pan-y;user-select:none;cursor:ew-resize}
+.wins-compare-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+.wins-compare-reveal{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;clip-path:inset(0 calc(100% - var(--reveal)) 0 0);pointer-events:none}
+.wins-compare-divider{position:absolute;top:0;bottom:0;left:var(--reveal);width:2px;transform:translateX(-50%);background:#fff;box-shadow:0 0 0 1px rgba(32,61,50,.2),0 0 16px rgba(0,0,0,.18);pointer-events:none}
+.wins-compare-divider span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;border:2px solid #fff;border-radius:50%;background:#203d32;color:#fff;font-size:22px;box-shadow:0 3px 14px #0003}
+.wins-compare-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.wins-compare-range:focus-visible{opacity:1;accent-color:#203d32;outline:3px solid #203d32;outline-offset:-4px}
+.wins-reveal-caption{max-width:720px;margin:14px auto 0;color:#53695a;font-size:12px;line-height:1.65}
+.wins-reveal-hint{margin:10px auto 0;text-align:center}
+@media(max-width:760px){
+ .wins-reveal{padding:20px 12px}
+ .wins-compare-labels{font-size:9px}
+ .wins-compare{width:100%;height:min(58svh,560px);min-height:190px}
+ .wins-compare-divider span{width:40px;height:40px}
+}
+@media(prefers-reduced-motion:reduce){.wins-compare-divider{transition:none}}
