@@ -75,7 +75,7 @@ document.addEventListener("click",event=>{
   setValue(((clientX-rect.left)/rect.width)*100,true);
  }
  frame.addEventListener("pointerdown",event=>{
-  if(event.target===range)return;
+  if(event.pointerType==="mouse"&&event.button!==0)return;
   dragging=true;frame.setPointerCapture(event.pointerId);pointToValue(event.clientX);event.preventDefault();
  });
  frame.addEventListener("pointermove",event=>{if(dragging)pointToValue(event.clientX);});
