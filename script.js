@@ -52,22 +52,35 @@ document.addEventListener("click",event=>{
 },true);
 
 
-/* Switch between the visible wins and the unseen mental side */
+/* Drag-to-reveal before/after comparison for the Meet Matt story */
 (()=>{
- const panel=document.querySelector("#wins-reveal");
- if(!panel)return;
- const image=panel.querySelector("#wins-reveal-image");
- const caption=panel.querySelector("#wins-reveal-caption");
- const hint=panel.querySelector("#wins-reveal-hint");
- const tabs=[...panel.querySelectorAll("[data-story]")];
- const stories={
-  seen:{src:"https://raw.githubusercontent.com/performancemindsetuk-wq/land/main/see-post-1.jpg",alt:"What you see: the visible achievement and success",caption:"The wins, the milestones and the moments everyone celebrates.",hint:"Now reveal what can sit behind those moments."},
-  unseen:{src:"https://raw.githubusercontent.com/performancemindsetuk-wq/land/main/see-post-2.jpg",alt:"What you don't see: the mental challenges behind performance",caption:"The self-doubt, overthinking, fear of mistakes and negative thoughts that can sit behind performance.",hint:"The mental side matters just as much as the result."}
- };
- tabs.forEach(tab=>tab.addEventListener("click",()=>{
-  const story=stories[tab.dataset.story];
-  if(!story)return;
-  image.src=story.src;image.alt=story.alt;caption.textContent=story.caption;hint.textContent=story.hint;
-  tabs.forEach(item=>{const active=item===tab;item.classList.toggle("is-active",active);item.setAttribute("aria-pressed",String(active));});
- }));
+ const frame=document.querySelector("#wins-compare");
+ const range=document.querySelector("#wins-compare-range");
+ const reveal=document.querySelector("#wins-compare-reveal");
+ const divider=document.querySelector("#wins-compare-divider");
+ const hint=document.querySelector("#wins-reveal-hint");
+ if(!frame||!range||!reveal||!divider)return;
+ let value=50,dragging=false;
+ function setValue(next,announce){
+  value=Math.max(0,Math.min(100,next));
+  frame.style.setProperty("--reveal",value+"%");
+  range.value=String(Math.round(value));
+  range.setAttribute("aria-valuetext",Math.round(value)+" percent of the unseen side revealed");
+  if(announce&&hint){
+   hint.textContent=value<5?"Almost all of the visible wins are showing.":value>95?"You're seeing almost all of the unseen mental side.":"Keep dragging to compare both sides of performance.";
+  }
+ }
+ function pointToValue(clientX){
+  const rect=frame.getBoundingClientRect();
+  setValue(((clientX-rect.left)/rect.width)*100,true);
+ }
+ frame.addEventListener("pointerdown",event=>{
+  if(event.target===range)return;
+  dragging=true;frame.setPointerCapture(event.pointerId);pointToValue(event.clientX);event.preventDefault();
+ });
+ frame.addEventListener("pointermove",event=>{if(dragging)pointToValue(event.clientX);});
+ const stop=()=>{dragging=false;};
+ frame.addEventListener("pointerup",stop);frame.addEventListener("pointercancel",stop);
+ range.addEventListener("input",()=>setValue(Number(range.value),true));
+ setValue(50,false);
 })();
