@@ -43,6 +43,33 @@ body{background:#f4f1e9;color:#203d32;min-height:100vh}.admin-wrap{max-width:980
 <p id="slot-status" class="admin-status" role="status"></p>
 <h2>Upcoming and recent bookings</h2>
 <div id="bookings-list"><p>Sign in to load bookings.</p></div>
+
+<section id="marketing-admin" class="cashflow">
+<span class="admin-kicker">RESEND · CUSTOMER COMMUNICATIONS</span><h2>Mailing list and campaigns</h2>
+<p>Manage opted-in subscribers, audience groups, birthday greetings and seasonal broadcasts. Replies go to performancemindsetuk@gmail.com.</p>
+<div class="cash-grid">
+<div class="cash-stat"><small>Active subscribers</small><strong id="pm-subscriber-count">—</strong></div>
+<div class="cash-stat"><small>Campaign drafts</small><strong id="pm-draft-count">—</strong></div>
+<div class="cash-stat"><small>Birthday emails today</small><strong id="pm-birthday-count">—</strong></div>
+</div>
+<div class="admin-actions"><button id="pm-refresh" type="button">Refresh mailing list</button><button id="pm-segments" type="button">Set up Resend segments</button><button id="pm-sync" type="button">Sync subscribers to Resend</button><button id="pm-birthdays" type="button">Run birthday emails now</button></div>
+<p id="pm-status" class="admin-status" role="status" aria-live="polite"></p>
+<h3 style="font:600 17px Manrope,sans-serif;margin:26px 0 12px">Create a campaign</h3>
+<form id="pm-campaign-form" class="admin-form" style="max-width:720px">
+<label>Campaign name<input name="name" required maxlength="120" placeholder="e.g. Easter mindset reset"></label>
+<label>Email subject<input name="subject" required maxlength="180" placeholder="A fresh start begins with the way you think"></label>
+<label>Inbox preview<input name="preview_text" maxlength="180" placeholder="A practical mindset note for the season"></label>
+<label>Audience<select name="audience_key"><option value="all">Everyone who opted in</option><option value="young_athletes">Young athletes</option><option value="parents">Parents</option><option value="adult_performers">Adult athletes and performers</option><option value="coaches">Coaches</option></select></label>
+<label>Schedule (UK time, optional)<input name="scheduled_at" type="datetime-local"></label>
+<label>Email content (HTML)<textarea name="html_body" rows="10" required placeholder="Write the email content here. Use simple HTML paragraphs and headings."></textarea></label>
+<button class="button dark" type="submit">Save campaign draft</button>
+</form>
+<p id="pm-campaign-status" class="admin-status" role="status"></p>
+<h3 style="font:600 17px Manrope,sans-serif;margin:30px 0 12px">Campaign library</h3>
+<div id="pm-campaign-list"><p>Sign in to load campaigns.</p></div>
+<h3 style="font:600 17px Manrope,sans-serif;margin:30px 0 12px">Subscribers</h3>
+<div id="pm-subscriber-list"><p>Sign in to load subscribers.</p></div>
+</section>
 <section class="cashflow" id="cashflow">
 <span class="admin-kicker">REVENUE PLANNING</span><h2>Cashflow and potential income</h2>
 <p>Live booking figures are based on confirmed discovery calls. The projections below are estimates, not received payments. Update the assumptions as your business develops.</p>
@@ -92,6 +119,31 @@ function updateCashflow(){const calls=Number(el("free-call-count").textContent)|
 $("refresh-bookings").addEventListener("click",loadBookings);
 $("slot-form").addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget),date=f.get("slot_date"),time=f.get("slot_time");const local=new Date(date+"T"+time+":00"),parts=new Intl.DateTimeFormat("en-GB",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(local),p=Object.fromEntries(parts.map(x=>[x.type,x.value])),wall=p.year+"-"+p.month+"-"+p.day+"T"+p.hour+":"+p.minute+":00",guess=new Date(wall+"Z"),off=new Intl.DateTimeFormat("en-GB",{timeZone:tz,timeZoneName:"longOffset"}).formatToParts(guess).find(x=>x.type==="timeZoneName").value.replace("GMT","").replace("UTC",""),sign=off.startsWith("-")?-1:1,[h,m]=off.replace(/[+-]/,"").split(":").map(Number),utc=new Date(Date.parse(wall+"Z")-sign*((h||0)*60+(m||0))*60000).toISOString();if(new Date(utc)<=new Date()){$("slot-status").textContent="Choose a future date and time.";return;}const {error}=await supabase.from("availability_slots").insert({starts_at:utc,ends_at:new Date(Date.parse(utc)+1800000).toISOString(),active:true});$("slot-status").textContent=error?"Could not add that time. It may already exist.":"Availability added.";if(!error){e.currentTarget.reset();$("slot-form").elements.slot_date.min=new Intl.DateTimeFormat("en-CA",{timeZone:tz}).format(new Date());}});
 $("google-connect").addEventListener("click",async()=>{const {data:{session}}=await supabase.auth.getSession();if(!session){$("calendar-status").textContent="Please sign in again.";return;}$("calendar-status").textContent="Opening Google authorisation…";const response=await fetch("https://ukxoyzagjlzuuahnlayz.supabase.co/functions/v1/google-calendar-connect",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:"{}"});const result=await response.json().catch(()=>({}));if(!response.ok||!result.authorization_url){$("calendar-status").textContent=result.error||"Could not start Google Calendar connection. Check that the Google credentials are saved in Supabase.";return;}location.href=result.authorization_url;});
-const {data:{user}}=await supabase.auth.getUser();if(user?.email?.toLowerCase()===owner)await showDashboard(user);
+
+async function pmCall(action,extra={}){const {data:{session}}=await supabase.auth.getSession();if(!session)throw new Error("Please sign in again.");const r=await fetch("https://ukxoyzagjlzuuahnlayz.supabase.co/functions/v1/pm-marketing",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token,"apikey":"sb_publishable_H17nOvCdkisxVEwIkYtqDw_0oj0Kfmp"},body:JSON.stringify({action,...extra})});const d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw new Error(d.error||"Marketing request failed.");return d;}
+async function pmRefresh(){
+ $("pm-status").textContent="Loading mailing list…";
+ const [subs,camps,logs]=await Promise.all([
+  supabase.from("pm_subscribers").select("id,email,first_name,birthday,audiences,status,marketing_consent,created_at").order("created_at",{ascending:false}).limit(500),
+  supabase.from("pm_email_campaigns").select("*").order("created_at",{ascending:false}).limit(100),
+  supabase.from("pm_email_send_log").select("id,send_type,sent_at").eq("send_type","birthday").gte("sent_at",new Date(new Date().setHours(0,0,0,0)).toISOString())
+ ]);
+ if(subs.error||camps.error){$("pm-status").textContent="Could not load marketing records. Check admin permissions.";return;}
+ const active=(subs.data||[]).filter(x=>x.status==="active"&&x.marketing_consent);
+ $("pm-subscriber-count").textContent=active.length;
+ $("pm-draft-count").textContent=(camps.data||[]).filter(x=>x.status==="draft").length;
+ $("pm-birthday-count").textContent=(logs.data||[]).length;
+ $("pm-subscriber-list").innerHTML=active.length?active.map(s=>'<article class="booking-row"><div><b>'+esc(s.first_name)+'</b><small>'+esc(s.email)+'<br>'+esc((s.audiences||[]).join(", "))+(s.birthday?' · Birthday '+esc(s.birthday):' · No birthday')+'</small></div><span>'+esc(s.status)+'</span></article>').join(""):"<p>No opted-in subscribers yet.</p>";
+ $("pm-campaign-list").innerHTML=(camps.data||[]).length?camps.data.map(c=>'<article class="booking-row"><div><b>'+esc(c.name)+'</b><small>'+esc(c.subject)+'<br>'+esc(c.audience_key)+' · '+esc(c.status)+(c.scheduled_at?' · '+esc(new Date(c.scheduled_at).toLocaleString("en-GB")):'')+'</small></div><div>'+((c.status==="draft")?'<button type="button" data-pm-send="'+c.id+'">Review & send / schedule</button>':"")+'</div></article>').join(""):"<p>No campaigns yet.</p>";
+ $("pm-campaign-list").querySelectorAll("[data-pm-send]").forEach(btn=>btn.addEventListener("click",async()=>{const c=(camps.data||[]).find(x=>x.id===btn.dataset.pmSend);if(!c)return;const schedule=c.scheduled_at?new Date(c.scheduled_at):null;const msg=schedule?"Schedule this broadcast for "+schedule.toLocaleString("en-GB")+" UK time?":"Send this broadcast to the selected opted-in audience now?";if(!confirm(msg+" This will send a real marketing email."))return;btn.disabled=true;try{const result=await pmCall("send-campaign",{campaign_id:c.id});$("pm-status").textContent=result.status==="scheduled"?"Broadcast scheduled in Resend.":"Broadcast sent to Resend for delivery.";await pmRefresh();}catch(e){$("pm-status").textContent=e.message;btn.disabled=false;}}));
+ $("pm-status").textContent="Mailing list refreshed.";
+}
+$("pm-refresh").addEventListener("click",pmRefresh);
+$("pm-segments").addEventListener("click",async()=>{try{$("pm-status").textContent="Setting up audience segments…";await pmCall("setup-segments");$("pm-status").textContent="Resend audience segments are ready.";await pmRefresh();}catch(e){$("pm-status").textContent=e.message;}});
+$("pm-sync").addEventListener("click",async()=>{try{$("pm-status").textContent="Syncing opted-in subscribers…";const d=await pmCall("sync-subscribers");$("pm-status").textContent="Synced "+d.synced+" subscribers to Resend.";await pmRefresh();}catch(e){$("pm-status").textContent=e.message;}});
+$("pm-birthdays").addEventListener("click",async()=>{if(!confirm("Run birthday emails for today? Only active subscribers who opted in and have a birthday recorded will receive one."))return;try{$("pm-status").textContent="Checking today's birthdays…";const d=await pmCall("run-birthdays");$("pm-status").textContent="Birthday check complete. "+d.sent+" email(s) sent from "+d.matched+" matching subscriber(s).";await pmRefresh();}catch(e){$("pm-status").textContent=e.message;}});
+$("pm-campaign-form").addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.currentTarget),schedule=f.get("scheduled_at");const payload={name:f.get("name"),campaign_type:"seasonal",subject:f.get("subject"),preview_text:f.get("preview_text")||null,html_body:f.get("html_body"),audience_key:f.get("audience_key"),scheduled_at:schedule?new Date(schedule).toISOString():null,status:"draft"};const {error}=await supabase.from("pm_email_campaigns").insert(payload);$("pm-campaign-status").textContent=error?"Could not save campaign: "+error.message:"Campaign draft saved. Review it in the campaign library before sending.";if(!error){e.currentTarget.reset();await pmRefresh();}});
+
+const {data:{user}}=await supabase.auth.getUser();if(user?.email?.toLowerCase()===owner){await showDashboard(user);await pmRefresh();}
 </script>
 </body></html>
