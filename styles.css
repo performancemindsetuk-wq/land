@@ -1912,3 +1912,19 @@ html,body{max-width:100%!important;overflow-x:clip!important;overscroll-behavior
  .about-story-slide figcaption{font-size:10px}
 }
 
+
+
+/* Interactive Meet Matt: reveal the story behind success */
+.wins-reveal{grid-column:1/-1;margin-top:12px;padding:clamp(22px,4vw,42px);background:#f2f5ef;border:1px solid #dce5d9}
+.wins-reveal-intro{max-width:660px}
+.wins-reveal-intro h3{font:600 clamp(25px,3.5vw,38px)/1.15 Manrope,sans-serif;letter-spacing:-.04em;margin:12px 0}
+.wins-reveal-intro p{font-size:13px;line-height:1.75;color:#627067}
+.wins-reveal-switch{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 16px}
+.wins-reveal-tab{border:1px solid #aab8aa;background:transparent;color:#25372b;padding:11px 18px;border-radius:999px;font:600 12px Manrope,sans-serif;cursor:pointer}
+.wins-reveal-tab.is-active{background:#263d2d;color:#fff;border-color:#263d2d}
+.wins-reveal-tab:focus-visible{outline:3px solid #9bb89e;outline-offset:3px}
+.wins-reveal-frame{margin:0;max-width:720px}
+.wins-reveal-frame img{display:block;width:100%;height:auto;max-height:680px;object-fit:contain;background:#e5e9e1}
+.wins-reveal-frame figcaption{padding:12px 0 0;color:#53695a;font-size:12px;line-height:1.6}
+.wins-reveal-hint{font-size:11px;color:#718577;margin:10px 0 0}
+@media(max-width:760px){.wins-reveal{padding:20px 16px}.wins-reveal-switch{gap:6px}.wins-reveal-tab{padding:10px 13px}.wins-reveal-frame img{max-height:none}}
