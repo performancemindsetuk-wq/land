@@ -121,11 +121,17 @@
   <button type="button" class="wins-reveal-tab is-active" data-story="seen" aria-pressed="true">What you see</button>
   <button type="button" class="wins-reveal-tab" data-story="unseen" aria-pressed="false">What you don't see</button>
  </div>
- <figure class="wins-reveal-frame">
-  <img id="wins-reveal-image" src="https://raw.githubusercontent.com/performancemindsetuk-wq/land/main/see-post-1.jpg" alt="What you see: the visible achievement and success" loading="lazy">
-  <figcaption id="wins-reveal-caption">The wins, the milestones and the moments everyone celebrates.</figcaption>
- </figure>
- <p class="wins-reveal-hint" aria-live="polite" id="wins-reveal-hint">Choose “What you don't see” to reveal the other side.</p>
+ <div class="wins-compare-wrap">
+  <div class="wins-compare-labels" aria-hidden="true"><span>WHAT YOU SEE</span><span>WHAT YOU DON'T SEE</span></div>
+  <div class="wins-compare" id="wins-compare" role="group" aria-label="Interactive before and after comparison. Drag the divider left or right to reveal each image.">
+   <img class="wins-compare-image wins-compare-base" src="https://raw.githubusercontent.com/performancemindsetuk-wq/land/main/see-post-1.jpg" alt="What you see: the visible achievement and success" loading="lazy">
+   <div class="wins-compare-reveal" id="wins-compare-reveal"><img class="wins-compare-image" src="https://raw.githubusercontent.com/performancemindsetuk-wq/land/main/see-post-2.jpg" alt="What you don't see: the mental challenges behind performance" loading="lazy"></div>
+   <div class="wins-compare-divider" id="wins-compare-divider" aria-hidden="true"><span>↔</span></div>
+   <input class="wins-compare-range" id="wins-compare-range" type="range" min="0" max="100" value="50" aria-label="Reveal more of what you don't see" aria-valuetext="50 percent revealed">
+  </div>
+  <p class="wins-reveal-hint" id="wins-reveal-hint" aria-live="polite">Drag the handle, swipe across the image, or use the slider to reveal the other side.</p>
+ </div>
+ <p class="wins-reveal-caption" id="wins-reveal-caption">The wins, the milestones and the moments everyone celebrates — and the mental work that can sit behind them.</p>
 </div><div class="career-story"><small class="kicker">THE JOURNEY</small><h3>A playing career shaped by learning, challenge and perspective.</h3><div class="career-points"><span><b>ACADEMY FOOTBALL</b> Early development in professional academy environments, including Arsenal.</span><span><b>SPORTS SCIENCE</b> University study in Sports and Exercise Science.</span><span><b>SENIOR FOOTBALL</b> Around a decade of semi professional football with various clubs across Surrey and Hampshire.</span></div></div></section>
 <section class="section coaching services-section" id="coaching">
  <div class="services-heading">
