@@ -1864,3 +1864,36 @@ html,body{max-width:100%!important;overflow-x:clip!important;overscroll-behavior
 .slot-panel .time-slot.selected{background:#e5f5ed!important;border:1.5px solid #9bd5b9!important;color:#203d32!important}
 #booking-form{scroll-margin-top:98px}
 @media(prefers-reduced-motion:reduce){.slot-panel.is-guided{transition:none}}
+
+
+/* Booking confirmation: turn the success state into a useful next step */
+.booking-next-step{
+  width:min(100%,900px);
+  margin:34px auto 8px;
+  padding:clamp(22px,4vw,38px);
+  border:1px solid #d4e4d6;
+  border-radius:18px;
+  background:linear-gradient(135deg,#f7faf4 0%,#edf5eb 100%);
+  text-align:left;
+}
+.booking-next-step-heading{max-width:650px;margin:0 auto 22px;text-align:center}
+.booking-next-step-heading .kicker{display:inline-block;margin-bottom:9px;color:#54715d;font-size:10px;font-weight:800;letter-spacing:.13em}
+.booking-next-step-heading h4{margin:0 0 10px;color:#203d32;font-family:Manrope, sans-serif;font-size:clamp(22px,3vw,30px);line-height:1.2}
+.booking-next-step-heading p{max-width:570px;margin:0 auto;color:#52675a;line-height:1.7}
+.booking-insight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.booking-insight-grid article{padding:19px 17px;border:1px solid #dbe7dc;border-radius:12px;background:rgba(255,255,255,.82)}
+.booking-insight-number{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:50%;background:#203d32;color:#fff;font-size:10px;font-weight:800}
+.booking-insight-grid h5{margin:13px 0 6px;color:#203d32;font-size:17px}
+.booking-insight-grid p{margin:0;color:#596b5e;font-size:13px;line-height:1.65}
+.booking-learn-link{display:flex;width:max-content;max-width:100%;align-items:center;justify-content:center;gap:12px;margin:22px auto 0;padding:13px 20px;border-radius:7px;background:#203d32;color:#fff;text-decoration:none;font-size:13px;font-weight:750;transition:transform .2s ease,background .2s ease}
+.booking-learn-link:hover{transform:translateY(-2px);background:#315744}
+.booking-learn-link span{font-size:18px;line-height:1}
+@media(max-width:650px){
+ .booking-next-step{margin-top:26px;padding:22px 16px;border-radius:14px}
+ .booking-insight-grid{grid-template-columns:1fr;gap:9px}
+ .booking-insight-grid article{display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center;padding:13px}
+ .booking-insight-grid h5{margin:0}
+ .booking-insight-grid p{grid-column:2;margin-top:3px}
+ .booking-learn-link{width:100%;box-sizing:border-box}
+}
+@media(prefers-reduced-motion:reduce){.booking-learn-link{transition:none}}
